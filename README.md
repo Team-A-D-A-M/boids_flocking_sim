@@ -93,6 +93,9 @@ For the larger flocks, four workers give the shortest update time. More workers 
 | 500 | 5,158,066 | 5,824,954 | 2,947,194 | 4 | 1.75× | 1.98× | 43.8% | 49.4% |
 | 1000 | 21,225,115 | 24,078,982 | 11,190,008 | 4 | 1.90× | 2.15× | 47.4% | 53.8% |
 
+
+![img.png](Documentation/speedup.png)
+
 ## Technologies Used
 - GoLang
 - Raylib with Golang bindings
