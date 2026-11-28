@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#375EAB">
+
+  <title>simulation - Go Documentation Server</title>
+
+<link rel="stylesheet" href="../../lib/godoc/style.css">
+
+
+<script>window.initFuncs = [];</script>
+<script src="/lib/godoc/jquery.js" defer></script>
+
+
+
+<script>var goVersion = "go1.27.4";</script>
+<script src="/lib/godoc/godocs.js" defer></script>
+</head>
+<body>
+
+<div id='lowframe' style="position: fixed; bottom: 0; left: 0; height: 0; width: 100%; border-top: thin solid grey; background-color: white; overflow: auto;">
+...
+</div><!-- #lowframe -->
+
+<div id="topbar" class="wide"><div class="container">
+<div class="top-heading" id="heading-wide"><a href="/pkg/">Go Documentation Server</a></div>
+<div class="top-heading" id="heading-narrow"><a href="/pkg/">GoDoc</a></div>
+<a href="#" id="menu-button"><span id="menu-button-arrow">&#9661;</span></a>
+<form method="GET" action="/search">
+<div id="menu">
+
+<span class="search-box"><input type="search" id="search" name="q" placeholder="Search" aria-label="Search" required><button type="submit"><span><!-- magnifying glass: --><svg width="24" height="24" viewBox="0 0 24 24"><title>submit search</title><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/><path d="M0 0h24v24H0z" fill="none"/></svg></span></button></span>
+</div>
+</form>
+
+</div></div>
+
+
+
+<div id="page" class="wide">
+<div class="container">
+
+
+  <h1>
+    Package simulation
+    <span class="text-muted"></span>
+  </h1>
+
+
+
+
+
+
+
+<div id="nav"></div>
+
+
+<!--
+	Copyright 2009 The Go Authors. All rights reserved.
+	Use of this source code is governed by a BSD-style
+	license that can be found in the LICENSE file.
+-->
+<!--
+	Note: Static (i.e., not template-generated) href and id
+	attributes start with "pkg-" to make it impossible for
+	them to conflict with generated attributes (some of which
+	correspond to Go identifiers).
+-->
+
+	<script>
+	document.ANALYSIS_DATA = null;
+	document.CALLGRAPH = null;
+	</script>
+
+	
+		
+		<div id="short-nav">
+			<dl>
+			<dd><code>import "boids/simulation"</code></dd>
+			</dl>
+			<dl>
+			<dd><a href="#pkg-overview" class="overviewLink">Overview</a></dd>
+			<dd><a href="#pkg-index" class="indexLink">Index</a></dd>
+			
+			
+			</dl>
+		</div>
+		<!-- The package's Name is printed as title by the top-level template -->
+		<div id="pkg-overview" class="toggleVisible">
+			<div class="collapsed">
+				<h2 class="toggleButton" title="Click to show Overview section">Overview ▹</h2>
+			</div>
+			<div class="expanded">
+				<h2 class="toggleButton" title="Click to hide Overview section">Overview ▾</h2>
+				<p>simulation package implements boid flocking behavior and updates the simulation state.
+
+				
+			</div>
+		</div>
+
+		<div id="pkg-index" class="toggleVisible">
+		<div class="collapsed">
+			<h2 class="toggleButton" title="Click to show Index section">Index ▹</h2>
+		</div>
+		<div class="expanded">
+			<h2 class="toggleButton" title="Click to hide Index section">Index ▾</h2>
+
+		<!-- Table of contents for API; must be named manual-nav to turn off auto nav. -->
+			<div id="manual-nav">
+			<dl>
+			
+				<dd><a href="#pkg-constants">Constants</a></dd>
+			
+			
+				<dd><a href="#pkg-variables">Variables</a></dd>
+			
+			
+				
+				<dd><a href="#BoidAction">func BoidAction(b *Boid, dt float32)</a></dd>
+			
+				
+				<dd><a href="#BoidAlignment">func BoidAlignment(b *Boid, nearby []*NearbyBoid) rl.Vector2</a></dd>
+			
+				
+				<dd><a href="#BoidCohesion">func BoidCohesion(b *Boid, nearby []*NearbyBoid) rl.Vector2</a></dd>
+			
+				
+				<dd><a href="#BoidMovement">func BoidMovement(b *Boid, dt float32, cohesion rl.Vector2, separation rl.Vector2, alignment rl.Vector2)</a></dd>
+			
+				
+				<dd><a href="#BoidSeparation">func BoidSeparation(b *Boid, nearby []*NearbyBoid) rl.Vector2</a></dd>
+			
+				
+				<dd><a href="#DrawBoid">func DrawBoid(b *Boid, highlight bool)</a></dd>
+			
+				
+				<dd><a href="#DrawObstacles">func DrawObstacles()</a></dd>
+			
+				
+				<dd><a href="#GetMapName">func GetMapName() string</a></dd>
+			
+				
+				<dd><a href="#PrepareBoidsForMap">func PrepareBoidsForMap()</a></dd>
+			
+				
+				<dd><a href="#RefreshBoidGrid">func RefreshBoidGrid()</a></dd>
+			
+				
+				<dd><a href="#ResolveObstacleCollision">func ResolveObstacleCollision(b *Boid, previous rl.Vector2)</a></dd>
+			
+				
+				<dd><a href="#RoundFloat">func RoundFloat(val float64, precision uint) float64</a></dd>
+			
+				
+				<dd><a href="#ToggleMap">func ToggleMap()</a></dd>
+			
+				
+				<dd><a href="#UpdateBoids">func UpdateBoids(dt float32)</a></dd>
+			
+			
+				
+				<dd><a href="#Boid">type Boid</a></dd>
+				
+					
+					<dd>&nbsp; &nbsp; <a href="#BoidActionConcurrent">func BoidActionConcurrent(index int, snapshot []Boid, dt float32) Boid</a></dd>
+				
+				
+			
+				
+				<dd><a href="#GridCell">type GridCell</a></dd>
+				
+				
+			
+				
+				<dd><a href="#NearbyBoid">type NearbyBoid</a></dd>
+				
+					
+					<dd>&nbsp; &nbsp; <a href="#GetNearbyBoids">func GetNearbyBoids(b *Boid) []*NearbyBoid</a></dd>
+				
+				
+			
+				
+				<dd><a href="#Obstacle">type Obstacle</a></dd>
+				
+				
+			
+				
+				<dd><a href="#RectObstacle">type RectObstacle</a></dd>
+				
+				
+			
+			
+			</dl>
+			</div><!-- #manual-nav -->
+
+		
+
+		
+			<h3>Package files</h3>
+			<p>
+			<span style="font-size:90%">
+			
+				<a href="/src/boids/simulation/boid.go">boid.go</a>
+			
+				<a href="/src/boids/simulation/environment.go">environment.go</a>
+			
+				<a href="/src/boids/simulation/obstacle_integration.go">obstacle_integration.go</a>
+			
+				<a href="/src/boids/simulation/obstacles.go">obstacles.go</a>
+			
+				<a href="/src/boids/simulation/parameters.go">parameters.go</a>
+			
+				<a href="/src/boids/simulation/update.go">update.go</a>
+			
+				<a href="/src/boids/simulation/utils.go">utils.go</a>
+			
+			</span>
+			</p>
+		
+		</div><!-- .expanded -->
+		</div><!-- #pkg-index -->
+
+		
+
+		
+			<h2 id="pkg-constants">Constants</h2>
+			
+				<p>The three simulation modes are free flocking, obstacles, and maze.
+
+				<pre>const (
+    <span id="MapNone">MapNone</span> = <a href="/pkg/builtin/#iota">iota</a>
+    <span id="MapObstacles">MapObstacles</span>
+    <span id="MapMaze">MapMaze</span>
+)</pre>
+			
+		
+		
+			<h2 id="pkg-variables">Variables</h2>
+			
+				<p>AlignmentValue sets how strongly a boid tries to match the direction of a flock.
+
+				<pre>var <span id="AlignmentValue">AlignmentValue</span> <a href="/pkg/builtin/#float32">float32</a> = 150</pre>
+			
+				<p>Boids active simulation boid population
+
+				<pre>var <span id="Boids">Boids</span> []*<a href="#Boid">Boid</a></pre>
+			
+				<p>simulation parameters
+BoidsAmount the number of boids per simulation
+
+				<pre>var <span id="BoidsAmount">BoidsAmount</span> <a href="/pkg/builtin/#int32">int32</a> = 400</pre>
+			
+				<p>screen boundaries
+
+				<pre>var <span id="Bounds">Bounds</span> <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a> = <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 0, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 0, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: <a href="/pkg/builtin/#float32">float32</a>(<a href="#ScreenX">ScreenX</a>), <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: <a href="/pkg/builtin/#float32">float32</a>(<a href="#ScreenY">ScreenY</a>)}</pre>
+			
+				<p>CohesionValue sets the strength of the force that attracts boids together.
+
+				<pre>var <span id="CohesionValue">CohesionValue</span> <a href="/pkg/builtin/#float32">float32</a> = 100</pre>
+			
+				<p>Start with no map, so the boids can flock freely.
+
+				<pre>var <span id="CurrentMap">CurrentMap</span> = <a href="#MapNone">MapNone</a></pre>
+			
+				<p>DesiredSeparation the minimum personal space between any boid.
+
+				<pre>var <span id="DesiredSeparation">DesiredSeparation</span> <a href="/pkg/builtin/#float32">float32</a> = 24.0</pre>
+			
+				<p>DetectionRange the maximum radius in pixels a boid can detect another boid.
+
+				<pre>var <span id="DetectionRange">DetectionRange</span> <a href="/pkg/builtin/#float32">float32</a> = 80.0</pre>
+			
+				<p>DoGridOptimize toggles grid optimisation to speed up neighbour look-up times
+
+				<pre>var <span id="DoGridOptimize">DoGridOptimize</span> <a href="/pkg/builtin/#bool">bool</a> = <a href="/pkg/builtin/#true">true</a></pre>
+			
+				<p>IsParallel boolean val sets parallel implementation as default
+
+				<pre>var <span id="IsParallel">IsParallel</span> = <a href="/pkg/builtin/#true">true</a></pre>
+			
+				<p>MaxForce the maximum steering force for a boid.
+
+				<pre>var <span id="MaxForce">MaxForce</span> <a href="/pkg/builtin/#float32">float32</a> = 200.0</pre>
+			
+				<p>MaxSpeed the maximum velocity of a boid.
+
+				<pre>var <span id="MaxSpeed">MaxSpeed</span> <a href="/pkg/builtin/#float32">float32</a> = 600.0</pre>
+			
+				<p>Map 2: a tidy, rectangular maze sized for the 1100x700 playfield.
+<p>All walls are 24px thick. Connected walls MEET EDGE-TO-EDGE (rather
+than only touching at their corners), so there are no accidental gaps.
+<p>Outer frame: top entrance 120px wide, bottom exit 120px wide.
+The two main bends have 190px+ openings and internal lanes are at
+least 106px wide, giving the boids room to navigate and turn.
+
+				<pre>var <span id="MazeObstacles">MazeObstacles</span> = []<a href="#RectObstacle">RectObstacle</a>{
+
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 95, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 65, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 350, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 565, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 65, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 440, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 95, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 89, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 522}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 981, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 89, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 522}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 95, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 611, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 510, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 725, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 611, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 280, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 119, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 240, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 670, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 310, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 434, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 671, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 24}},
+
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 260, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 89, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 40}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 690, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 89, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 40}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 380, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 264, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 55}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 600, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 264, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 50}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 500, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 382, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 52}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 770, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 382, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 52}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 365, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 564, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 47}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 850, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 564, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 24, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 47}},
+}</pre>
+			
+				<p>Map 1 remains unchanged.
+
+				<pre>var <span id="Obstacles">Obstacles</span> = []<a href="#Obstacle">Obstacle</a>{
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 230, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 170}, <a href="#Radius">Radius</a>: 42},
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 430, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 190}, <a href="#Radius">Radius</a>: 32},
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 830, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 155}, <a href="#Radius">Radius</a>: 48},
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 930, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 390}, <a href="#Radius">Radius</a>: 42},
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 300, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 570}, <a href="#Radius">Radius</a>: 38},
+    {<a href="#Position">Position</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.X">X</a>: 710, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2.Y">Y</a>: 590}, <a href="#Radius">Radius</a>: 34},
+}</pre>
+			
+				
+				<pre>var <span id="RectObstacles">RectObstacles</span> = []<a href="#RectObstacle">RectObstacle</a>{
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 550, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 100, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 150, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 35}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 100, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 360, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 180, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 35}},
+    {<a href="#Bounds">Bounds</a>: <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>{<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.X">X</a>: 650, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Y">Y</a>: 420, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Width">Width</a>: 140, <a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle.Height">Height</a>: 40}},
+}</pre>
+			
+				<p>ScreenX the length of the screen
+
+				<pre>var <span id="ScreenX">ScreenX</span> <a href="/pkg/builtin/#int32">int32</a> = 1100</pre>
+			
+				<p>ScreenY the height of the screen
+
+				<pre>var <span id="ScreenY">ScreenY</span> <a href="/pkg/builtin/#int32">int32</a> = 700</pre>
+			
+				<p>SeparationValue sets the strength of the force that repels boids from each other.
+
+				<pre>var <span id="SeparationValue">SeparationValue</span> <a href="/pkg/builtin/#float32">float32</a> = 250</pre>
+			
+				<p>Workers number of worker pools to spawn
+
+				<pre>var <span id="Workers">Workers</span> = 10</pre>
+			
+		
+		
+			
+			
+			<h2 id="BoidAction">func <a href="/src/boids/simulation/boid.go?s=4850:4886#L151">BoidAction</a>
+				<a class="permalink" href="#BoidAction">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func BoidAction(b *<a href="#Boid">Boid</a>, dt <a href="/pkg/builtin/#float32">float32</a>)</pre>
+			<p>BoidAction updates the boid&apos;s movement using the 3 flocking rules.
+
+			
+			
+
+		
+			
+			
+			<h2 id="BoidAlignment">func <a href="/src/boids/simulation/boid.go?s=3363:3423#L100">BoidAlignment</a>
+				<a class="permalink" href="#BoidAlignment">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func BoidAlignment(b *<a href="#Boid">Boid</a>, nearby []*<a href="#NearbyBoid">NearbyBoid</a>) <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a></pre>
+			<p>BoidAlignment returns a value steering a boid towards the average velocity of nearby boids.
+
+			
+			
+
+		
+			
+			
+			<h2 id="BoidCohesion">func <a href="/src/boids/simulation/boid.go?s=742:801#L16">BoidCohesion</a>
+				<a class="permalink" href="#BoidCohesion">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func BoidCohesion(b *<a href="#Boid">Boid</a>, nearby []*<a href="#NearbyBoid">NearbyBoid</a>) <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a></pre>
+			<p>BoidCohesion returns a value steering a boid towards the average position of nearby boids.
+
+			
+			
+
+		
+			
+			
+			<h2 id="BoidMovement">func <a href="/src/boids/simulation/boid.go?s=5272:5376#L164">BoidMovement</a>
+				<a class="permalink" href="#BoidMovement">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func BoidMovement(b *<a href="#Boid">Boid</a>, dt <a href="/pkg/builtin/#float32">float32</a>, cohesion <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>, separation <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>, alignment <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>)</pre>
+			<p>BoidMovement applies a per-frame movement based on the boid&apos;s 3 rules results.
+
+			
+			
+
+		
+			
+			
+			<h2 id="BoidSeparation">func <a href="/src/boids/simulation/boid.go?s=1854:1915#L49">BoidSeparation</a>
+				<a class="permalink" href="#BoidSeparation">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func BoidSeparation(b *<a href="#Boid">Boid</a>, nearby []*<a href="#NearbyBoid">NearbyBoid</a>) <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a></pre>
+			<p>BoidSeparation returns a value steering a boid away from nearby boids that are too close.
+
+			
+			
+
+		
+			
+			
+			<h2 id="DrawBoid">func <a href="/src/boids/simulation/boid.go?s=8962:9000#L287">DrawBoid</a>
+				<a class="permalink" href="#DrawBoid">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func DrawBoid(b *<a href="#Boid">Boid</a>, highlight <a href="/pkg/builtin/#bool">bool</a>)</pre>
+			<p>DrawBoid draws the boid and highlights it if set.
+
+			
+			
+
+		
+			
+			
+			<h2 id="DrawObstacles">func <a href="/src/boids/simulation/obstacles.go?s=3603:3623#L102">DrawObstacles</a>
+				<a class="permalink" href="#DrawObstacles">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func DrawObstacles()</pre>
+			
+			
+			
+
+		
+			
+			
+			<h2 id="GetMapName">func <a href="/src/boids/simulation/obstacles.go?s=670:694#L29">GetMapName</a>
+				<a class="permalink" href="#GetMapName">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func GetMapName() <a href="/pkg/builtin/#string">string</a></pre>
+			
+			
+			
+
+		
+			
+			
+			<h2 id="PrepareBoidsForMap">func <a href="/src/boids/simulation/obstacle_integration.go?s=918:943#L23">PrepareBoidsForMap</a>
+				<a class="permalink" href="#PrepareBoidsForMap">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func PrepareBoidsForMap()</pre>
+			<p>PrepareBoidsForMap moves new boids out of walls and sets their grid cells.
+
+			
+			
+
+		
+			
+			
+			<h2 id="RefreshBoidGrid">func <a href="/src/boids/simulation/obstacle_integration.go?s=616:638#L11">RefreshBoidGrid</a>
+				<a class="permalink" href="#RefreshBoidGrid">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func RefreshBoidGrid()</pre>
+			<p>RefreshBoidGrid updates the grid cells after changing the map or grid settings.
+
+			
+			
+
+		
+			
+			
+			<h2 id="ResolveObstacleCollision">func <a href="/src/boids/simulation/obstacles.go?s=8215:8274#L276">ResolveObstacleCollision</a>
+				<a class="permalink" href="#ResolveObstacleCollision">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func ResolveObstacleCollision(b *<a href="#Boid">Boid</a>, previous <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>)</pre>
+			<p>Correct any overlap with a wall, using swept steps so boids cannot
+jump through thin walls at high speeds.
+
+			
+			
+
+		
+			
+			
+			<h2 id="RoundFloat">func <a href="/src/boids/simulation/utils.go?s=183:235#L3">RoundFloat</a>
+				<a class="permalink" href="#RoundFloat">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func RoundFloat(val <a href="/pkg/builtin/#float64">float64</a>, precision <a href="/pkg/builtin/#uint">uint</a>) <a href="/pkg/builtin/#float64">float64</a></pre>
+			
+			
+			
+
+		
+			
+			
+			<h2 id="ToggleMap">func <a href="/src/boids/simulation/obstacles.go?s=427:443#L18">ToggleMap</a>
+				<a class="permalink" href="#ToggleMap">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func ToggleMap()</pre>
+			
+			
+			
+
+		
+			
+			
+			<h2 id="UpdateBoids">func <a href="/src/boids/simulation/update.go?s=194:222#L1">UpdateBoids</a>
+				<a class="permalink" href="#UpdateBoids">&#xb6;</a>
+				
+				
+			</h2>
+			<pre>func UpdateBoids(dt <a href="/pkg/builtin/#float32">float32</a>)</pre>
+			<p>UpdateBoids Concurrently for the population using a snapshot
+
+			
+			
+
+		
+		
+			
+			
+			<h2 id="Boid">type <a href="/src/boids/simulation/boid.go?s=219:435#L3">Boid</a>
+				<a class="permalink" href="#Boid">&#xb6;</a>
+				
+				
+			</h2>
+			<p>Boid stores a boid&apos;s position, velocity and location.
+
+			<pre>type Boid struct {
+<span id="Boid.Position"></span>    Position <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a> <span class="comment">// position of the boid on screen</span>
+<span id="Boid.Velocity"></span>    Velocity <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a> <span class="comment">// the boid&#39;s movement every frame</span>
+<span id="Boid.GridCell"></span>    GridCell <a href="#GridCell">GridCell</a>   <span class="comment">// Which cell in the optimization grid does the boid occupy</span>
+}
+</pre>
+
+			
+
+			
+
+			
+			
+			
+
+			
+				
+				<h3 id="BoidActionConcurrent">func <a href="/src/boids/simulation/boid.go?s=4322:4392#L134">BoidActionConcurrent</a>
+					<a class="permalink" href="#BoidActionConcurrent">&#xb6;</a>
+					
+					
+				</h3>
+				<pre>func BoidActionConcurrent(index <a href="/pkg/builtin/#int">int</a>, snapshot []<a href="#Boid">Boid</a>, dt <a href="/pkg/builtin/#float32">float32</a>) <a href="#Boid">Boid</a></pre>
+				<p>BoidActionConcurrent updates the boid&apos;s movement using the 3 flocking rules in parallel.
+
+				
+				
+			
+
+			
+		
+			
+			
+			<h2 id="GridCell">type <a href="/src/boids/simulation/boid.go?s=121:157#L1">GridCell</a>
+				<a class="permalink" href="#GridCell">&#xb6;</a>
+				
+				
+			</h2>
+			<p>GridCell stores a grid&apos;s location.
+
+			<pre>type GridCell struct {
+<span id="GridCell.X"></span>    X, Y <a href="/pkg/builtin/#int">int</a>
+}
+</pre>
+
+			
+
+			
+
+			
+			
+			
+
+			
+
+			
+		
+			
+			
+			<h2 id="NearbyBoid">type <a href="/src/boids/simulation/boid.go?s=494:643#L10">NearbyBoid</a>
+				<a class="permalink" href="#NearbyBoid">&#xb6;</a>
+				
+				
+			</h2>
+			<p>NearbyBoid stores a nearby boid and it&apos;s distance.
+
+			<pre>type NearbyBoid struct {
+<span id="NearbyBoid.Boid"></span>    Boid     *<a href="#Boid">Boid</a>   <span class="comment">// the nearby boid that is referenced</span>
+<span id="NearbyBoid.Distance"></span>    Distance <a href="/pkg/builtin/#float32">float32</a> <span class="comment">// the boid&#39;s distance from the relevant boid</span>
+}
+</pre>
+
+			
+
+			
+
+			
+			
+			
+
+			
+				
+				<h3 id="GetNearbyBoids">func <a href="/src/boids/simulation/boid.go?s=7983:8025#L252">GetNearbyBoids</a>
+					<a class="permalink" href="#GetNearbyBoids">&#xb6;</a>
+					
+					
+				</h3>
+				<pre>func GetNearbyBoids(b *<a href="#Boid">Boid</a>) []*<a href="#NearbyBoid">NearbyBoid</a></pre>
+				<p>GetNearbyBoids returns an array of other boids within the detection range of a boid.
+
+				
+				
+			
+
+			
+		
+			
+			
+			<h2 id="Obstacle">type <a href="/src/boids/simulation/obstacles.go?s=220:286#L6">Obstacle</a>
+				<a class="permalink" href="#Obstacle">&#xb6;</a>
+				
+				
+			</h2>
+			
+			<pre>type Obstacle struct {
+<span id="Obstacle.Position"></span>    Position <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Vector2">Vector2</a>
+<span id="Obstacle.Radius"></span>    Radius   <a href="/pkg/builtin/#float32">float32</a>
+}
+</pre>
+
+			
+
+			
+
+			
+			
+			
+
+			
+
+			
+		
+			
+			
+			<h2 id="RectObstacle">type <a href="/src/boids/simulation/obstacles.go?s=290:341#L11">RectObstacle</a>
+				<a class="permalink" href="#RectObstacle">&#xb6;</a>
+				
+				
+			</h2>
+			
+			<pre>type RectObstacle struct {
+<span id="RectObstacle.Bounds"></span>    Bounds <a href="/pkg/github.com/gen2brain/raylib-go/raylib/">rl</a>.<a href="/pkg/github.com/gen2brain/raylib-go/raylib/#Rectangle">Rectangle</a>
+}
+</pre>
+
+			
+
+			
+
+			
+			
+			
+
+			
+
+			
+		
+	
+
+	
+
+
+
+
+
+
+
+<div id="footer">
+Build version go1.27.4.<br>
+Except as <a href="https://developers.google.com/site-policies#restrictions">noted</a>,
+the content of this page is licensed under the
+Creative Commons Attribution 3.0 License,
+and code is licensed under a <a href="/LICENSE">BSD license</a>.<br>
+<a href="https://golang.org/doc/tos.html">Terms of Service</a> |
+<a href="https://www.google.com/intl/en/policies/privacy/">Privacy Policy</a>
+</div>
+
+</div><!-- .container -->
+</div><!-- #page -->
+</body>
+</html>

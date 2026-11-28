@@ -1,4 +1,4 @@
-// ui package initialises and draws all UI elements, including menu controls, boids and grid cells
+// ui package draws the simulation's user interface using raylib and raygui
 package ui
 
 import (
