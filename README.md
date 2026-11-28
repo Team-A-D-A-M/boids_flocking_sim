@@ -40,11 +40,11 @@ From the `boids` folder, run:
 go test ./tests/boids_test.go -v
 ```
 
-## Contributions
-- Adam: Built main flocking simulation logic, built initial view and prototype GUI, contribution to GoDoc
-- Dorian: Built Obstacle and Maze map, Improved boids collision avoidance, polished GUI
-- Amelia: Benchmark tests and results, detection range tests and contribution to GoDoc
-- Mark: Handled project architecture, parallelism, plotting serial test results and contributed to GoDoc
+## Team Contributions
+- **A**dam: Built main flocking simulation logic, built initial view and prototype GUI, contribution to GoDoc
+- **D**orian: Built Obstacle and Maze map, Improved boids collision avoidance, polished GUI
+- **A**melia: Benchmark tests and results, detection range tests and contribution to GoDoc
+- **M**ark: Handled project architecture, parallelism, plotting serial and parallel test results and contribution to GoDoc
 
 ## Benchmarks
 Measures the time to run the three flocking rules and calculate each bird's next movement. Benchmarks use 25, 50, 100, 500 and 1000 birds.
@@ -102,4 +102,4 @@ For the larger flocks, four workers give the shortest update time. More workers 
 
 ## Authors
 
-Adam Noonan,               Amelia Hamulewicz,            Dorian Nowacki,        Mark Lambert
+Adam Noonan,            Dorian Nowacki,            Amelia Hamulewicz,        Mark Lambert
