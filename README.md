@@ -71,6 +71,12 @@ See [BenchmarkResults.md](Documentation/BenchmarkResults.md) for the full benchm
 
 See [boid_benchmarks.ipynb](Documentation/boid_benchmarks.ipynb) to run the serial and parallel benchmarks and view the results in Jupyter.
 
+![img.png](Documentation/results_plot.png)
+
+The above plot shows the update time increases as the number of boids increases. 
+
+For the larger flocks, four workers give the shortest update time. More workers doesn't always make the update times faster. One worker is slower than serial for every flock size shown
+
 ### Speed-up and Efficiency
 
 - **Absolute speed-up** = serial time ÷ parallel time.
