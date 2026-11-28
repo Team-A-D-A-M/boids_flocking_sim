@@ -6,27 +6,33 @@ import (
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
 
-// The three simulation modes are free flocking, obstacles, and maze.
+// MapNone, MapObstacles, and MapMaze identify the available simulation maps.
 const (
 	MapNone = iota
 	MapObstacles
 	MapMaze
 )
 
+// NO_MAPS is the number of available simulation maps.
+const NO_MAPS = 3
+
+// Obstacle describes a circular obstacle by its center and radius.
 type Obstacle struct {
 	Position rl.Vector2
 	Radius   float32
 }
 
+// RectObstacle describes a rectangular obstacle by its bounds.
 type RectObstacle struct {
 	Bounds rl.Rectangle
 }
 
-// Start with no map, so the boids can flock freely.
+// CurrentMap is the map currently used for drawing and collision handling.
 var CurrentMap = MapNone
 
+// ToggleMap advances to the next map and moves boids out of any newly placed walls.
 func ToggleMap() {
-	CurrentMap = (CurrentMap + 1) % 3
+	CurrentMap = (CurrentMap + 1) % NO_MAPS
 
 	// When a map appears, push boids out of any newly occupied walls.
 	if CurrentMap != MapNone {
@@ -36,6 +42,7 @@ func ToggleMap() {
 	}
 }
 
+// GetMapName returns the display name of the current map.
 func GetMapName() string {
 	switch CurrentMap {
 	case MapNone:
@@ -49,7 +56,7 @@ func GetMapName() string {
 	}
 }
 
-// Map 1 remains unchanged.
+// Obstacles contains the circular obstacles used by the obstacle map.
 var Obstacles = []Obstacle{
 	{Position: rl.Vector2{X: 230, Y: 170}, Radius: 42},
 	{Position: rl.Vector2{X: 430, Y: 190}, Radius: 32},
@@ -59,20 +66,14 @@ var Obstacles = []Obstacle{
 	{Position: rl.Vector2{X: 710, Y: 590}, Radius: 34},
 }
 
+// RectObstacles contains the rectangular obstacles used by the obstacle map.
 var RectObstacles = []RectObstacle{
 	{Bounds: rl.Rectangle{X: 550, Y: 100, Width: 150, Height: 35}},
 	{Bounds: rl.Rectangle{X: 100, Y: 360, Width: 180, Height: 35}},
 	{Bounds: rl.Rectangle{X: 650, Y: 420, Width: 140, Height: 40}},
 }
 
-// Map 2: a tidy, rectangular maze sized for the 1100x700 playfield.
-//
-// All walls are 24px thick. Connected walls MEET EDGE-TO-EDGE (rather
-// than only touching at their corners), so there are no accidental gaps.
-//
-// Outer frame: top entrance 120px wide, bottom exit 120px wide.
-// The two main bends have 190px+ openings and internal lanes are at
-// least 106px wide, giving the boids room to navigate and turn.
+// MazeObstacles contains the rectangular walls that form the maze map.
 var MazeObstacles = []RectObstacle{
 	// Outer frame, with intentional entrances/exits.
 	{Bounds: rl.Rectangle{X: 95, Y: 65, Width: 350, Height: 24}},   // top left
@@ -109,6 +110,7 @@ func activeRects() []RectObstacle {
 	}
 }
 
+// DrawObstacles draws the obstacles for the currently selected map.
 func DrawObstacles() {
 	switch CurrentMap {
 	case MapNone:

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#375EAB">
 
@@ -9,28 +8,29 @@
 
 <link rel="stylesheet" href="../../lib/godoc/style.css">
 
+
 <script>window.initFuncs = [];</script>
-<script src="/lib/godoc/jquery.js" defer></script>
+<script src="obstacles1_files/jquery_ZfZX.js" defer="defer"></script>
 
 
 
 <script>var goVersion = "go1.27.4";</script>
-<script src="/lib/godoc/godocs.js" defer></script>
+<script src="obstacles1_files/godocs_ZfZX.js" defer="defer"></script>
 </head>
 <body>
 
-<div id='lowframe' style="position: fixed; bottom: 0; left: 0; height: 0; width: 100%; border-top: thin solid grey; background-color: white; overflow: auto;">
+<div id="lowframe" style="position: fixed; bottom: 0; left: 0; height: 0; width: 100%; border-top: thin solid grey; background-color: white; overflow: auto;">
 ...
 </div><!-- #lowframe -->
 
 <div id="topbar" class="wide"><div class="container">
-<div class="top-heading" id="heading-wide"><a href="/pkg/">Go Documentation Server</a></div>
-<div class="top-heading" id="heading-narrow"><a href="/pkg/">GoDoc</a></div>
-<a href="#" id="menu-button"><span id="menu-button-arrow">&#9661;</span></a>
+<div class="top-heading" id="heading-wide"><a href="http://localhost:6060/pkg/">Go Documentation Server</a></div>
+<div class="top-heading" id="heading-narrow"><a href="http://localhost:6060/pkg/">GoDoc</a></div>
+<a href="#" id="menu-button"><span id="menu-button-arrow">▽</span></a>
 <form method="GET" action="/search">
-<div id="menu">
+<div id="menu" style="min-width: 60px;">
 
-<span class="search-box"><input type="search" id="search" name="q" placeholder="Search" aria-label="Search" required><button type="submit"><span><!-- magnifying glass: --><svg width="24" height="24" viewBox="0 0 24 24"><title>submit search</title><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/><path d="M0 0h24v24H0z" fill="none"/></svg></span></button></span>
+<span class="search-box"><input type="search" id="search" name="q" placeholder="Search" aria-label="Search" required=""><button type="submit"><span><!-- magnifying glass: --><svg width="24" height="24" viewBox="0 0 24 24"><title>submit search</title><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg></span></button></span>
 </div>
 </form>
 
@@ -38,13 +38,13 @@
 
 
 
-<div id="page" class="wide">
+<div id="page" class="wide" style="outline: 0px;" tabindex="-1">
 <div class="container">
 
 
   <h1>
     Source file
-    <a href="/src">src</a>/<a href="/src/boids">boids</a>/<a href="/src/boids/simulation">simulation</a>/<span class="text-muted">obstacles.go</span>
+    <a href="http://localhost:6060/src">src</a>/<a href="http://localhost:6060/src/boids">boids</a>/<a href="http://localhost:6060/src/boids/simulation">simulation</a>/<span class="text-muted">obstacles.go</span>
   </h1>
 
 
@@ -52,7 +52,7 @@
 
 
   <h2>
-    Documentation: <a href="/pkg/boids/simulation">boids/simulation</a>
+    Documentation: <a href="http://localhost:6060/pkg/boids/simulation">boids/simulation</a>
   </h2>
 
 
@@ -60,357 +60,360 @@
 <div id="nav"></div>
 
 
-<script type='text/javascript'>document.ANALYSIS_DATA = null;</script>
+<script type="text/javascript">document.ANALYSIS_DATA = null;</script>
 <pre><span id="L1" class="ln">     1&nbsp;&nbsp;</span>package simulation
 <span id="L2" class="ln">     2&nbsp;&nbsp;</span>
 <span id="L3" class="ln">     3&nbsp;&nbsp;</span>import (
-<span id="L4" class="ln">     4&nbsp;&nbsp;</span>	&#34;math&#34;
+<span id="L4" class="ln">     4&nbsp;&nbsp;</span>	"math"
 <span id="L5" class="ln">     5&nbsp;&nbsp;</span>
-<span id="L6" class="ln">     6&nbsp;&nbsp;</span>	rl &#34;github.com/gen2brain/raylib-go/raylib&#34;
+<span id="L6" class="ln">     6&nbsp;&nbsp;</span>	rl "github.com/gen2brain/raylib-go/raylib"
 <span id="L7" class="ln">     7&nbsp;&nbsp;</span>)
 <span id="L8" class="ln">     8&nbsp;&nbsp;</span>
-<span id="L9" class="ln">     9&nbsp;&nbsp;</span><span class="comment">// The three simulation modes are free flocking, obstacles, and maze.</span>
+<span id="L9" class="ln">     9&nbsp;&nbsp;</span><span class="comment">// MapNone, MapObstacles, and MapMaze identify the available simulation maps.</span>
 <span id="L10" class="ln">    10&nbsp;&nbsp;</span>const (
 <span id="L11" class="ln">    11&nbsp;&nbsp;</span>	MapNone = iota
 <span id="L12" class="ln">    12&nbsp;&nbsp;</span>	MapObstacles
 <span id="L13" class="ln">    13&nbsp;&nbsp;</span>	MapMaze
 <span id="L14" class="ln">    14&nbsp;&nbsp;</span>)
 <span id="L15" class="ln">    15&nbsp;&nbsp;</span>
-<span id="L16" class="ln">    16&nbsp;&nbsp;</span>type Obstacle struct {
-<span id="L17" class="ln">    17&nbsp;&nbsp;</span>	Position rl.Vector2
-<span id="L18" class="ln">    18&nbsp;&nbsp;</span>	Radius   float32
-<span id="L19" class="ln">    19&nbsp;&nbsp;</span>}
-<span id="L20" class="ln">    20&nbsp;&nbsp;</span>
-<span id="L21" class="ln">    21&nbsp;&nbsp;</span>type RectObstacle struct {
-<span id="L22" class="ln">    22&nbsp;&nbsp;</span>	Bounds rl.Rectangle
+<span id="L16" class="ln">    16&nbsp;&nbsp;</span><span class="comment">// NO_MAPS is the number of available simulation maps.</span>
+<span id="L17" class="ln">    17&nbsp;&nbsp;</span>const NO_MAPS = 3
+<span id="L18" class="ln">    18&nbsp;&nbsp;</span>
+<span id="L19" class="ln">    19&nbsp;&nbsp;</span><span class="comment">// Obstacle describes a circular obstacle by its center and radius.</span>
+<span id="L20" class="ln">    20&nbsp;&nbsp;</span>type Obstacle struct {
+<span id="L21" class="ln">    21&nbsp;&nbsp;</span>	Position rl.Vector2
+<span id="L22" class="ln">    22&nbsp;&nbsp;</span>	Radius   float32
 <span id="L23" class="ln">    23&nbsp;&nbsp;</span>}
 <span id="L24" class="ln">    24&nbsp;&nbsp;</span>
-<span id="L25" class="ln">    25&nbsp;&nbsp;</span><span class="comment">// Start with no map, so the boids can flock freely.</span>
-<span id="L26" class="ln">    26&nbsp;&nbsp;</span>var CurrentMap = MapNone
-<span id="L27" class="ln">    27&nbsp;&nbsp;</span>
-<span id="L28" class="ln">    28&nbsp;&nbsp;</span>func ToggleMap() {
-<span id="L29" class="ln">    29&nbsp;&nbsp;</span>	CurrentMap = (CurrentMap + 1) % 3
-<span id="L30" class="ln">    30&nbsp;&nbsp;</span>
-<span id="L31" class="ln">    31&nbsp;&nbsp;</span>	<span class="comment">// When a map appears, push boids out of any newly occupied walls.</span>
-<span id="L32" class="ln">    32&nbsp;&nbsp;</span>	if CurrentMap != MapNone {
-<span id="L33" class="ln">    33&nbsp;&nbsp;</span>		for _, b := range Boids {
-<span id="L34" class="ln">    34&nbsp;&nbsp;</span>			ResolveObstacleCollision(b, b.Position)
-<span id="L35" class="ln">    35&nbsp;&nbsp;</span>		}
-<span id="L36" class="ln">    36&nbsp;&nbsp;</span>	}
-<span id="L37" class="ln">    37&nbsp;&nbsp;</span>}
-<span id="L38" class="ln">    38&nbsp;&nbsp;</span>
-<span id="L39" class="ln">    39&nbsp;&nbsp;</span>func GetMapName() string {
-<span id="L40" class="ln">    40&nbsp;&nbsp;</span>	switch CurrentMap {
-<span id="L41" class="ln">    41&nbsp;&nbsp;</span>	case MapNone:
-<span id="L42" class="ln">    42&nbsp;&nbsp;</span>		return &#34;NO MAP - FREE FLOCKING&#34;
-<span id="L43" class="ln">    43&nbsp;&nbsp;</span>	case MapObstacles:
-<span id="L44" class="ln">    44&nbsp;&nbsp;</span>		return &#34;MAP 1 - OBSTACLES&#34;
-<span id="L45" class="ln">    45&nbsp;&nbsp;</span>	case MapMaze:
-<span id="L46" class="ln">    46&nbsp;&nbsp;</span>		return &#34;MAP 2 - MAZE&#34;
-<span id="L47" class="ln">    47&nbsp;&nbsp;</span>	default:
-<span id="L48" class="ln">    48&nbsp;&nbsp;</span>		return &#34;UNKNOWN MAP&#34;
-<span id="L49" class="ln">    49&nbsp;&nbsp;</span>	}
-<span id="L50" class="ln">    50&nbsp;&nbsp;</span>}
-<span id="L51" class="ln">    51&nbsp;&nbsp;</span>
-<span id="L52" class="ln">    52&nbsp;&nbsp;</span><span class="comment">// Map 1 remains unchanged.</span>
-<span id="L53" class="ln">    53&nbsp;&nbsp;</span>var Obstacles = []Obstacle{
-<span id="L54" class="ln">    54&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 230, Y: 170}, Radius: 42},
-<span id="L55" class="ln">    55&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 430, Y: 190}, Radius: 32},
-<span id="L56" class="ln">    56&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 830, Y: 155}, Radius: 48},
-<span id="L57" class="ln">    57&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 930, Y: 390}, Radius: 42},
-<span id="L58" class="ln">    58&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 300, Y: 570}, Radius: 38},
-<span id="L59" class="ln">    59&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 710, Y: 590}, Radius: 34},
-<span id="L60" class="ln">    60&nbsp;&nbsp;</span>}
-<span id="L61" class="ln">    61&nbsp;&nbsp;</span>
-<span id="L62" class="ln">    62&nbsp;&nbsp;</span>var RectObstacles = []RectObstacle{
-<span id="L63" class="ln">    63&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 550, Y: 100, Width: 150, Height: 35}},
-<span id="L64" class="ln">    64&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 100, Y: 360, Width: 180, Height: 35}},
-<span id="L65" class="ln">    65&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 650, Y: 420, Width: 140, Height: 40}},
-<span id="L66" class="ln">    66&nbsp;&nbsp;</span>}
-<span id="L67" class="ln">    67&nbsp;&nbsp;</span>
-<span id="L68" class="ln">    68&nbsp;&nbsp;</span><span class="comment">// Map 2: a tidy, rectangular maze sized for the 1100x700 playfield.</span>
-<span id="L69" class="ln">    69&nbsp;&nbsp;</span><span class="comment">//</span>
-<span id="L70" class="ln">    70&nbsp;&nbsp;</span><span class="comment">// All walls are 24px thick. Connected walls MEET EDGE-TO-EDGE (rather</span>
-<span id="L71" class="ln">    71&nbsp;&nbsp;</span><span class="comment">// than only touching at their corners), so there are no accidental gaps.</span>
-<span id="L72" class="ln">    72&nbsp;&nbsp;</span><span class="comment">//</span>
-<span id="L73" class="ln">    73&nbsp;&nbsp;</span><span class="comment">// Outer frame: top entrance 120px wide, bottom exit 120px wide.</span>
-<span id="L74" class="ln">    74&nbsp;&nbsp;</span><span class="comment">// The two main bends have 190px+ openings and internal lanes are at</span>
-<span id="L75" class="ln">    75&nbsp;&nbsp;</span><span class="comment">// least 106px wide, giving the boids room to navigate and turn.</span>
-<span id="L76" class="ln">    76&nbsp;&nbsp;</span>var MazeObstacles = []RectObstacle{
-<span id="L77" class="ln">    77&nbsp;&nbsp;</span>	<span class="comment">// Outer frame, with intentional entrances/exits.</span>
-<span id="L78" class="ln">    78&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 65, Width: 350, Height: 24}},   <span class="comment">// top left</span>
-<span id="L79" class="ln">    79&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 565, Y: 65, Width: 440, Height: 24}},  <span class="comment">// top right</span>
-<span id="L80" class="ln">    80&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 89, Width: 24, Height: 522}},   <span class="comment">// left side</span>
-<span id="L81" class="ln">    81&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 981, Y: 89, Width: 24, Height: 522}},  <span class="comment">// right side</span>
-<span id="L82" class="ln">    82&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 611, Width: 510, Height: 24}},  <span class="comment">// bottom left</span>
-<span id="L83" class="ln">    83&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 725, Y: 611, Width: 280, Height: 24}}, <span class="comment">// bottom right</span>
-<span id="L84" class="ln">    84&nbsp;&nbsp;</span>
-<span id="L85" class="ln">    85&nbsp;&nbsp;</span>	<span class="comment">// Two long, alternating barriers create a wide winding route.</span>
-<span id="L86" class="ln">    86&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 119, Y: 240, Width: 670, Height: 24}}, <span class="comment">// right opening: 192px</span>
-<span id="L87" class="ln">    87&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 310, Y: 434, Width: 671, Height: 24}}, <span class="comment">// left opening: 191px</span>
-<span id="L88" class="ln">    88&nbsp;&nbsp;</span>
-<span id="L89" class="ln">    89&nbsp;&nbsp;</span>	<span class="comment">// Short right-angle branches add interest without blocking passages.</span>
-<span id="L90" class="ln">    90&nbsp;&nbsp;</span>	<span class="comment">// All branches join flush with their parent wall.</span>
-<span id="L91" class="ln">    91&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 260, Y: 89, Width: 24, Height: 40}},
-<span id="L92" class="ln">    92&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 690, Y: 89, Width: 24, Height: 40}},
-<span id="L93" class="ln">    93&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 380, Y: 264, Width: 24, Height: 55}},
-<span id="L94" class="ln">    94&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 600, Y: 264, Width: 24, Height: 50}},
-<span id="L95" class="ln">    95&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 500, Y: 382, Width: 24, Height: 52}},
-<span id="L96" class="ln">    96&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 770, Y: 382, Width: 24, Height: 52}},
-<span id="L97" class="ln">    97&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 365, Y: 564, Width: 24, Height: 47}},
-<span id="L98" class="ln">    98&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 850, Y: 564, Width: 24, Height: 47}},
-<span id="L99" class="ln">    99&nbsp;&nbsp;</span>}
-<span id="L100" class="ln">   100&nbsp;&nbsp;</span>
-<span id="L101" class="ln">   101&nbsp;&nbsp;</span>func activeRects() []RectObstacle {
-<span id="L102" class="ln">   102&nbsp;&nbsp;</span>	switch CurrentMap {
-<span id="L103" class="ln">   103&nbsp;&nbsp;</span>	case MapObstacles:
-<span id="L104" class="ln">   104&nbsp;&nbsp;</span>		return RectObstacles
-<span id="L105" class="ln">   105&nbsp;&nbsp;</span>	case MapMaze:
-<span id="L106" class="ln">   106&nbsp;&nbsp;</span>		return MazeObstacles
-<span id="L107" class="ln">   107&nbsp;&nbsp;</span>	default:
-<span id="L108" class="ln">   108&nbsp;&nbsp;</span>		return nil
-<span id="L109" class="ln">   109&nbsp;&nbsp;</span>	}
-<span id="L110" class="ln">   110&nbsp;&nbsp;</span>}
-<span id="L111" class="ln">   111&nbsp;&nbsp;</span>
-<span id="L112" class="ln">   112&nbsp;&nbsp;</span>func DrawObstacles() {
-<span id="L113" class="ln">   113&nbsp;&nbsp;</span>	switch CurrentMap {
-<span id="L114" class="ln">   114&nbsp;&nbsp;</span>	case MapNone:
-<span id="L115" class="ln">   115&nbsp;&nbsp;</span>		return
-<span id="L116" class="ln">   116&nbsp;&nbsp;</span>	case MapObstacles:
-<span id="L117" class="ln">   117&nbsp;&nbsp;</span>		for _, o := range Obstacles {
-<span id="L118" class="ln">   118&nbsp;&nbsp;</span>			rl.DrawCircleV(o.Position, o.Radius, rl.Gray)
-<span id="L119" class="ln">   119&nbsp;&nbsp;</span>			rl.DrawCircleLines(int32(o.Position.X), int32(o.Position.Y), o.Radius, rl.DarkGray)
-<span id="L120" class="ln">   120&nbsp;&nbsp;</span>		}
-<span id="L121" class="ln">   121&nbsp;&nbsp;</span>		for _, o := range RectObstacles {
-<span id="L122" class="ln">   122&nbsp;&nbsp;</span>			rl.DrawRectangleRec(o.Bounds, rl.Gray)
-<span id="L123" class="ln">   123&nbsp;&nbsp;</span>			r := o.Bounds
-<span id="L124" class="ln">   124&nbsp;&nbsp;</span>			rl.DrawRectangleLines(int32(r.X), int32(r.Y), int32(r.Width), int32(r.Height), rl.Black)
-<span id="L125" class="ln">   125&nbsp;&nbsp;</span>		}
-<span id="L126" class="ln">   126&nbsp;&nbsp;</span>	case MapMaze:
-<span id="L127" class="ln">   127&nbsp;&nbsp;</span>		drawMaze()
-<span id="L128" class="ln">   128&nbsp;&nbsp;</span>	}
-<span id="L129" class="ln">   129&nbsp;&nbsp;</span>}
-<span id="L130" class="ln">   130&nbsp;&nbsp;</span>
-<span id="L131" class="ln">   131&nbsp;&nbsp;</span>func drawMaze() {
-<span id="L132" class="ln">   132&nbsp;&nbsp;</span>	<span class="comment">// Draw ALL shadows first, then ALL walls, so connected joints look solid.</span>
-<span id="L133" class="ln">   133&nbsp;&nbsp;</span>	shadow := rl.Color{R: 15, G: 23, B: 38, A: 165}
-<span id="L134" class="ln">   134&nbsp;&nbsp;</span>	wall := rl.Color{R: 65, G: 86, B: 115, A: 255}
-<span id="L135" class="ln">   135&nbsp;&nbsp;</span>	edge := rl.Color{R: 99, G: 125, B: 157, A: 255}
-<span id="L136" class="ln">   136&nbsp;&nbsp;</span>
-<span id="L137" class="ln">   137&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
-<span id="L138" class="ln">   138&nbsp;&nbsp;</span>		r := o.Bounds
-<span id="L139" class="ln">   139&nbsp;&nbsp;</span>		rl.DrawRectangleRec(rl.Rectangle{
-<span id="L140" class="ln">   140&nbsp;&nbsp;</span>			X: r.X + 4, Y: r.Y + 5, Width: r.Width, Height: r.Height,
-<span id="L141" class="ln">   141&nbsp;&nbsp;</span>		}, shadow)
-<span id="L142" class="ln">   142&nbsp;&nbsp;</span>	}
-<span id="L143" class="ln">   143&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
-<span id="L144" class="ln">   144&nbsp;&nbsp;</span>		rl.DrawRectangleRec(o.Bounds, wall)
-<span id="L145" class="ln">   145&nbsp;&nbsp;</span>	}
-<span id="L146" class="ln">   146&nbsp;&nbsp;</span>	<span class="comment">// A restrained 2px highlight gives the walls some depth.</span>
-<span id="L147" class="ln">   147&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
-<span id="L148" class="ln">   148&nbsp;&nbsp;</span>		r := o.Bounds
-<span id="L149" class="ln">   149&nbsp;&nbsp;</span>		rl.DrawRectangleRec(rl.Rectangle{
-<span id="L150" class="ln">   150&nbsp;&nbsp;</span>			X: r.X, Y: r.Y, Width: r.Width, Height: 2,
-<span id="L151" class="ln">   151&nbsp;&nbsp;</span>		}, edge)
-<span id="L152" class="ln">   152&nbsp;&nbsp;</span>	}
-<span id="L153" class="ln">   153&nbsp;&nbsp;</span>
-<span id="L154" class="ln">   154&nbsp;&nbsp;</span>	<span class="comment">// Subtle labels indicate the two deliberate gaps in the frame.</span>
-<span id="L155" class="ln">   155&nbsp;&nbsp;</span>	rl.DrawText(&#34;IN&#34;, 493, 45, 15, rl.LightGray)
-<span id="L156" class="ln">   156&nbsp;&nbsp;</span>	rl.DrawText(&#34;OUT&#34;, 647, 645, 15, rl.LightGray)
-<span id="L157" class="ln">   157&nbsp;&nbsp;</span>}
-<span id="L158" class="ln">   158&nbsp;&nbsp;</span>
-<span id="L159" class="ln">   159&nbsp;&nbsp;</span>func clamp(x, lo, hi float32) float32 {
-<span id="L160" class="ln">   160&nbsp;&nbsp;</span>	if x &lt; lo {
-<span id="L161" class="ln">   161&nbsp;&nbsp;</span>		return lo
-<span id="L162" class="ln">   162&nbsp;&nbsp;</span>	}
-<span id="L163" class="ln">   163&nbsp;&nbsp;</span>	if x &gt; hi {
-<span id="L164" class="ln">   164&nbsp;&nbsp;</span>		return hi
-<span id="L165" class="ln">   165&nbsp;&nbsp;</span>	}
-<span id="L166" class="ln">   166&nbsp;&nbsp;</span>	return x
-<span id="L167" class="ln">   167&nbsp;&nbsp;</span>}
-<span id="L168" class="ln">   168&nbsp;&nbsp;</span>
-<span id="L169" class="ln">   169&nbsp;&nbsp;</span>func dot(a, b rl.Vector2) float32            { return a.X*b.X + a.Y*b.Y }
-<span id="L170" class="ln">   170&nbsp;&nbsp;</span>func sub(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Subtract(a, b) }
-<span id="L171" class="ln">   171&nbsp;&nbsp;</span>func add(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Add(a, b) }
-<span id="L172" class="ln">   172&nbsp;&nbsp;</span>func mul(a rl.Vector2, k float32) rl.Vector2 { return rl.Vector2Scale(a, k) }
-<span id="L173" class="ln">   173&nbsp;&nbsp;</span>func length(a rl.Vector2) float32            { return a.Length() }
-<span id="L174" class="ln">   174&nbsp;&nbsp;</span>func unit(a rl.Vector2) rl.Vector2 {
-<span id="L175" class="ln">   175&nbsp;&nbsp;</span>	if length(a) &lt; 0.0001 {
-<span id="L176" class="ln">   176&nbsp;&nbsp;</span>		return rl.Vector2{X: 1}
-<span id="L177" class="ln">   177&nbsp;&nbsp;</span>	}
-<span id="L178" class="ln">   178&nbsp;&nbsp;</span>	return rl.Vector2Normalize(a)
-<span id="L179" class="ln">   179&nbsp;&nbsp;</span>}
-<span id="L180" class="ln">   180&nbsp;&nbsp;</span>func closestRect(p rl.Vector2, r rl.Rectangle) rl.Vector2 {
-<span id="L181" class="ln">   181&nbsp;&nbsp;</span>	return rl.Vector2{X: clamp(p.X, r.X, r.X+r.Width), Y: clamp(p.Y, r.Y, r.Y+r.Height)}
-<span id="L182" class="ln">   182&nbsp;&nbsp;</span>}
-<span id="L183" class="ln">   183&nbsp;&nbsp;</span>
-<span id="L184" class="ln">   184&nbsp;&nbsp;</span><span class="comment">// A negative signed distance means the boid is inside a solid shape.</span>
-<span id="L185" class="ln">   185&nbsp;&nbsp;</span>func circleSurface(p rl.Vector2, o Obstacle) (rl.Vector2, float32) {
-<span id="L186" class="ln">   186&nbsp;&nbsp;</span>	v := sub(p, o.Position)
-<span id="L187" class="ln">   187&nbsp;&nbsp;</span>	d := length(v)
-<span id="L188" class="ln">   188&nbsp;&nbsp;</span>	return unit(v), d - o.Radius
-<span id="L189" class="ln">   189&nbsp;&nbsp;</span>}
-<span id="L190" class="ln">   190&nbsp;&nbsp;</span>
-<span id="L191" class="ln">   191&nbsp;&nbsp;</span>func rectSurface(p rl.Vector2, r rl.Rectangle) (rl.Vector2, float32) {
-<span id="L192" class="ln">   192&nbsp;&nbsp;</span>	q := closestRect(p, r)
-<span id="L193" class="ln">   193&nbsp;&nbsp;</span>	v := sub(p, q)
-<span id="L194" class="ln">   194&nbsp;&nbsp;</span>	d := length(v)
-<span id="L195" class="ln">   195&nbsp;&nbsp;</span>	if d &gt; 0.0001 {
-<span id="L196" class="ln">   196&nbsp;&nbsp;</span>		return mul(v, 1/d), d
-<span id="L197" class="ln">   197&nbsp;&nbsp;</span>	}
-<span id="L198" class="ln">   198&nbsp;&nbsp;</span>
-<span id="L199" class="ln">   199&nbsp;&nbsp;</span>	left := p.X - r.X
-<span id="L200" class="ln">   200&nbsp;&nbsp;</span>	right := r.X + r.Width - p.X
-<span id="L201" class="ln">   201&nbsp;&nbsp;</span>	top := p.Y - r.Y
-<span id="L202" class="ln">   202&nbsp;&nbsp;</span>	bottom := r.Y + r.Height - p.Y
-<span id="L203" class="ln">   203&nbsp;&nbsp;</span>	m := left
-<span id="L204" class="ln">   204&nbsp;&nbsp;</span>	n := rl.Vector2{X: -1}
-<span id="L205" class="ln">   205&nbsp;&nbsp;</span>	if right &lt; m {
-<span id="L206" class="ln">   206&nbsp;&nbsp;</span>		m = right
-<span id="L207" class="ln">   207&nbsp;&nbsp;</span>		n = rl.Vector2{X: 1}
-<span id="L208" class="ln">   208&nbsp;&nbsp;</span>	}
-<span id="L209" class="ln">   209&nbsp;&nbsp;</span>	if top &lt; m {
-<span id="L210" class="ln">   210&nbsp;&nbsp;</span>		m = top
-<span id="L211" class="ln">   211&nbsp;&nbsp;</span>		n = rl.Vector2{Y: -1}
-<span id="L212" class="ln">   212&nbsp;&nbsp;</span>	}
-<span id="L213" class="ln">   213&nbsp;&nbsp;</span>	if bottom &lt; m {
-<span id="L214" class="ln">   214&nbsp;&nbsp;</span>		m = bottom
-<span id="L215" class="ln">   215&nbsp;&nbsp;</span>		n = rl.Vector2{Y: 1}
-<span id="L216" class="ln">   216&nbsp;&nbsp;</span>	}
-<span id="L217" class="ln">   217&nbsp;&nbsp;</span>	return n, -m
-<span id="L218" class="ln">   218&nbsp;&nbsp;</span>}
-<span id="L219" class="ln">   219&nbsp;&nbsp;</span>
-<span id="L220" class="ln">   220&nbsp;&nbsp;</span>func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
-<span id="L221" class="ln">   221&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
-<span id="L222" class="ln">   222&nbsp;&nbsp;</span>		return rl.Vector2Zero(), float32(math.MaxFloat32)
-<span id="L223" class="ln">   223&nbsp;&nbsp;</span>	}
-<span id="L224" class="ln">   224&nbsp;&nbsp;</span>
-<span id="L225" class="ln">   225&nbsp;&nbsp;</span>	best := float32(math.MaxFloat32)
-<span id="L226" class="ln">   226&nbsp;&nbsp;</span>	normal := rl.Vector2{X: 1}
-<span id="L227" class="ln">   227&nbsp;&nbsp;</span>	if CurrentMap == MapObstacles {
-<span id="L228" class="ln">   228&nbsp;&nbsp;</span>		for _, o := range Obstacles {
-<span id="L229" class="ln">   229&nbsp;&nbsp;</span>			n, d := circleSurface(p, o)
-<span id="L230" class="ln">   230&nbsp;&nbsp;</span>			if d &lt; best {
-<span id="L231" class="ln">   231&nbsp;&nbsp;</span>				best, normal = d, n
-<span id="L232" class="ln">   232&nbsp;&nbsp;</span>			}
-<span id="L233" class="ln">   233&nbsp;&nbsp;</span>		}
-<span id="L234" class="ln">   234&nbsp;&nbsp;</span>	}
-<span id="L235" class="ln">   235&nbsp;&nbsp;</span>	for _, o := range activeRects() {
-<span id="L236" class="ln">   236&nbsp;&nbsp;</span>		n, d := rectSurface(p, o.Bounds)
-<span id="L237" class="ln">   237&nbsp;&nbsp;</span>		if d &lt; best {
-<span id="L238" class="ln">   238&nbsp;&nbsp;</span>			best, normal = d, n
-<span id="L239" class="ln">   239&nbsp;&nbsp;</span>		}
-<span id="L240" class="ln">   240&nbsp;&nbsp;</span>	}
-<span id="L241" class="ln">   241&nbsp;&nbsp;</span>	return normal, best
-<span id="L242" class="ln">   242&nbsp;&nbsp;</span>}
-<span id="L243" class="ln">   243&nbsp;&nbsp;</span>
-<span id="L244" class="ln">   244&nbsp;&nbsp;</span><span class="comment">// Look ahead to steer around walls rather than through them.</span>
-<span id="L245" class="ln">   245&nbsp;&nbsp;</span>func obstacleAvoidance(b *Boid) rl.Vector2 {
-<span id="L246" class="ln">   246&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
-<span id="L247" class="ln">   247&nbsp;&nbsp;</span>		return rl.Vector2Zero()
-<span id="L248" class="ln">   248&nbsp;&nbsp;</span>	}
-<span id="L249" class="ln">   249&nbsp;&nbsp;</span>
-<span id="L250" class="ln">   250&nbsp;&nbsp;</span>	speed := length(b.Velocity)
-<span id="L251" class="ln">   251&nbsp;&nbsp;</span>	if speed &lt; 0.001 {
-<span id="L252" class="ln">   252&nbsp;&nbsp;</span>		return rl.Vector2Zero()
-<span id="L253" class="ln">   253&nbsp;&nbsp;</span>	}
-<span id="L254" class="ln">   254&nbsp;&nbsp;</span>	dir := unit(b.Velocity)
-<span id="L255" class="ln">   255&nbsp;&nbsp;</span>	look := clamp(speed*0.18, 35, 115)
-<span id="L256" class="ln">   256&nbsp;&nbsp;</span>	best := float32(math.MaxFloat32)
-<span id="L257" class="ln">   257&nbsp;&nbsp;</span>	normal := rl.Vector2Zero()
-<span id="L258" class="ln">   258&nbsp;&nbsp;</span>	at := float32(0)
-<span id="L259" class="ln">   259&nbsp;&nbsp;</span>	for i := 0; i &lt;= 12; i++ {
-<span id="L260" class="ln">   260&nbsp;&nbsp;</span>		t := float32(i) / 12
-<span id="L261" class="ln">   261&nbsp;&nbsp;</span>		point := add(b.Position, mul(dir, look*t))
-<span id="L262" class="ln">   262&nbsp;&nbsp;</span>		n, d := nearestSurface(point)
-<span id="L263" class="ln">   263&nbsp;&nbsp;</span>		if d &lt; best {
-<span id="L264" class="ln">   264&nbsp;&nbsp;</span>			best, normal, at = d, n, t
-<span id="L265" class="ln">   265&nbsp;&nbsp;</span>		}
-<span id="L266" class="ln">   266&nbsp;&nbsp;</span>	}
-<span id="L267" class="ln">   267&nbsp;&nbsp;</span>	if best &gt; 22 {
-<span id="L268" class="ln">   268&nbsp;&nbsp;</span>		return rl.Vector2Zero()
-<span id="L269" class="ln">   269&nbsp;&nbsp;</span>	}
-<span id="L270" class="ln">   270&nbsp;&nbsp;</span>
-<span id="L271" class="ln">   271&nbsp;&nbsp;</span>	<span class="comment">// Slide alongside a wall instead of always turning straight backwards.</span>
-<span id="L272" class="ln">   272&nbsp;&nbsp;</span>	tangent := rl.Vector2{X: -normal.Y, Y: normal.X}
-<span id="L273" class="ln">   273&nbsp;&nbsp;</span>	if dot(tangent, dir) &lt; 0 {
-<span id="L274" class="ln">   274&nbsp;&nbsp;</span>		tangent = mul(tangent, -1)
-<span id="L275" class="ln">   275&nbsp;&nbsp;</span>	}
-<span id="L276" class="ln">   276&nbsp;&nbsp;</span>	urgency := clamp((22-best)/42, 0, 1)
-<span id="L277" class="ln">   277&nbsp;&nbsp;</span>	desired := add(mul(tangent, 0.75), mul(normal, 0.25+0.6*urgency))
-<span id="L278" class="ln">   278&nbsp;&nbsp;</span>	if at == 0 &amp;&amp; best &lt; 8 {
-<span id="L279" class="ln">   279&nbsp;&nbsp;</span>		desired = add(desired, mul(normal, 1.2))
-<span id="L280" class="ln">   280&nbsp;&nbsp;</span>	}
-<span id="L281" class="ln">   281&nbsp;&nbsp;</span>	return mul(sub(mul(unit(desired), MaxSpeed), b.Velocity), urgency)
-<span id="L282" class="ln">   282&nbsp;&nbsp;</span>}
-<span id="L283" class="ln">   283&nbsp;&nbsp;</span>
-<span id="L284" class="ln">   284&nbsp;&nbsp;</span><span class="comment">// Correct any overlap with a wall, using swept steps so boids cannot</span>
-<span id="L285" class="ln">   285&nbsp;&nbsp;</span><span class="comment">// jump through thin walls at high speeds.</span>
-<span id="L286" class="ln">   286&nbsp;&nbsp;</span>func ResolveObstacleCollision(b *Boid, previous rl.Vector2) {
-<span id="L287" class="ln">   287&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
-<span id="L288" class="ln">   288&nbsp;&nbsp;</span>		return
-<span id="L289" class="ln">   289&nbsp;&nbsp;</span>	}
-<span id="L290" class="ln">   290&nbsp;&nbsp;</span>	const margin float32 = 7
-<span id="L291" class="ln">   291&nbsp;&nbsp;</span>	delta := sub(b.Position, previous)
-<span id="L292" class="ln">   292&nbsp;&nbsp;</span>	distance := length(delta)
-<span id="L293" class="ln">   293&nbsp;&nbsp;</span>	steps := int(math.Ceil(float64(distance / 4)))
-<span id="L294" class="ln">   294&nbsp;&nbsp;</span>	if steps &lt; 1 {
-<span id="L295" class="ln">   295&nbsp;&nbsp;</span>		steps = 1
-<span id="L296" class="ln">   296&nbsp;&nbsp;</span>	}
-<span id="L297" class="ln">   297&nbsp;&nbsp;</span>	if steps &gt; 256 {
-<span id="L298" class="ln">   298&nbsp;&nbsp;</span>		steps = 256
-<span id="L299" class="ln">   299&nbsp;&nbsp;</span>	}
-<span id="L300" class="ln">   300&nbsp;&nbsp;</span>	pos := previous
-<span id="L301" class="ln">   301&nbsp;&nbsp;</span>
-<span id="L302" class="ln">   302&nbsp;&nbsp;</span>	<span class="comment">// A map switch can create a wall at a boid&#39;s old position.</span>
-<span id="L303" class="ln">   303&nbsp;&nbsp;</span>	for j := 0; j &lt; 8; j++ {
-<span id="L304" class="ln">   304&nbsp;&nbsp;</span>		n, d := nearestSurface(pos)
-<span id="L305" class="ln">   305&nbsp;&nbsp;</span>		if d &gt;= margin {
-<span id="L306" class="ln">   306&nbsp;&nbsp;</span>			break
-<span id="L307" class="ln">   307&nbsp;&nbsp;</span>		}
-<span id="L308" class="ln">   308&nbsp;&nbsp;</span>		pos = add(pos, mul(n, margin-d+0.1))
-<span id="L309" class="ln">   309&nbsp;&nbsp;</span>		vn := dot(b.Velocity, n)
-<span id="L310" class="ln">   310&nbsp;&nbsp;</span>		if vn &lt; 0 {
-<span id="L311" class="ln">   311&nbsp;&nbsp;</span>			b.Velocity = sub(b.Velocity, mul(n, vn))
-<span id="L312" class="ln">   312&nbsp;&nbsp;</span>		}
-<span id="L313" class="ln">   313&nbsp;&nbsp;</span>	}
-<span id="L314" class="ln">   314&nbsp;&nbsp;</span>
-<span id="L315" class="ln">   315&nbsp;&nbsp;</span>	step := mul(delta, 1/float32(steps))
-<span id="L316" class="ln">   316&nbsp;&nbsp;</span>	for i := 0; i &lt; steps; i++ {
-<span id="L317" class="ln">   317&nbsp;&nbsp;</span>		candidate := add(pos, step)
-<span id="L318" class="ln">   318&nbsp;&nbsp;</span>		for j := 0; j &lt; 4; j++ {
-<span id="L319" class="ln">   319&nbsp;&nbsp;</span>			n, d := nearestSurface(candidate)
-<span id="L320" class="ln">   320&nbsp;&nbsp;</span>			if d &gt;= margin {
-<span id="L321" class="ln">   321&nbsp;&nbsp;</span>				break
-<span id="L322" class="ln">   322&nbsp;&nbsp;</span>			}
-<span id="L323" class="ln">   323&nbsp;&nbsp;</span>			candidate = add(candidate, mul(n, margin-d+0.1))
-<span id="L324" class="ln">   324&nbsp;&nbsp;</span>			vn := dot(b.Velocity, n)
-<span id="L325" class="ln">   325&nbsp;&nbsp;</span>			if vn &lt; 0 {
-<span id="L326" class="ln">   326&nbsp;&nbsp;</span>				b.Velocity = sub(b.Velocity, mul(n, vn))
-<span id="L327" class="ln">   327&nbsp;&nbsp;</span>			}
-<span id="L328" class="ln">   328&nbsp;&nbsp;</span>			into := dot(step, n)
-<span id="L329" class="ln">   329&nbsp;&nbsp;</span>			if into &lt; 0 {
-<span id="L330" class="ln">   330&nbsp;&nbsp;</span>				step = sub(step, mul(n, into))
-<span id="L331" class="ln">   331&nbsp;&nbsp;</span>			}
-<span id="L332" class="ln">   332&nbsp;&nbsp;</span>		}
-<span id="L333" class="ln">   333&nbsp;&nbsp;</span>		pos = candidate
-<span id="L334" class="ln">   334&nbsp;&nbsp;</span>	}
-<span id="L335" class="ln">   335&nbsp;&nbsp;</span>	b.Position = pos
-<span id="L336" class="ln">   336&nbsp;&nbsp;</span>}
-<span id="L337" class="ln">   337&nbsp;&nbsp;</span>
-</pre><p><a href="/src/boids/simulation/obstacles.go?m=text">View as plain text</a></p>
+<span id="L25" class="ln">    25&nbsp;&nbsp;</span><span class="comment">// RectObstacle describes a rectangular obstacle by its bounds.</span>
+<span id="L26" class="ln">    26&nbsp;&nbsp;</span>type RectObstacle struct {
+<span id="L27" class="ln">    27&nbsp;&nbsp;</span>	Bounds rl.Rectangle
+<span id="L28" class="ln">    28&nbsp;&nbsp;</span>}
+<span id="L29" class="ln">    29&nbsp;&nbsp;</span>
+<span id="L30" class="ln">    30&nbsp;&nbsp;</span><span class="comment">// CurrentMap is the map currently used for drawing and collision handling.</span>
+<span id="L31" class="ln">    31&nbsp;&nbsp;</span>var CurrentMap = MapNone
+<span id="L32" class="ln">    32&nbsp;&nbsp;</span>
+<span id="L33" class="ln">    33&nbsp;&nbsp;</span><span class="comment">// ToggleMap advances to the next map and moves boids out of any newly placed walls.</span>
+<span id="L34" class="ln">    34&nbsp;&nbsp;</span>func ToggleMap() {
+<span id="L35" class="ln">    35&nbsp;&nbsp;</span>	CurrentMap = (CurrentMap + 1) % NO_MAPS
+<span id="L36" class="ln">    36&nbsp;&nbsp;</span>
+<span id="L37" class="ln">    37&nbsp;&nbsp;</span>	<span class="comment">// When a map appears, push boids out of any newly occupied walls.</span>
+<span id="L38" class="ln">    38&nbsp;&nbsp;</span>	if CurrentMap != MapNone {
+<span id="L39" class="ln">    39&nbsp;&nbsp;</span>		for _, b := range Boids {
+<span id="L40" class="ln">    40&nbsp;&nbsp;</span>			ResolveObstacleCollision(b, b.Position)
+<span id="L41" class="ln">    41&nbsp;&nbsp;</span>		}
+<span id="L42" class="ln">    42&nbsp;&nbsp;</span>	}
+<span id="L43" class="ln">    43&nbsp;&nbsp;</span>}
+<span id="L44" class="ln">    44&nbsp;&nbsp;</span>
+<span id="L45" class="ln">    45&nbsp;&nbsp;</span><span class="comment">// GetMapName returns the display name of the current map.</span>
+<span id="L46" class="ln">    46&nbsp;&nbsp;</span>func GetMapName() string {
+<span id="L47" class="ln">    47&nbsp;&nbsp;</span>	switch CurrentMap {
+<span id="L48" class="ln">    48&nbsp;&nbsp;</span>	case MapNone:
+<span id="L49" class="ln">    49&nbsp;&nbsp;</span>		return "NO MAP - FREE FLOCKING"
+<span id="L50" class="ln">    50&nbsp;&nbsp;</span>	case MapObstacles:
+<span id="L51" class="ln">    51&nbsp;&nbsp;</span>		return "MAP 1 - OBSTACLES"
+<span id="L52" class="ln">    52&nbsp;&nbsp;</span>	case MapMaze:
+<span id="L53" class="ln">    53&nbsp;&nbsp;</span>		return "MAP 2 - MAZE"
+<span id="L54" class="ln">    54&nbsp;&nbsp;</span>	default:
+<span id="L55" class="ln">    55&nbsp;&nbsp;</span>		return "UNKNOWN MAP"
+<span id="L56" class="ln">    56&nbsp;&nbsp;</span>	}
+<span id="L57" class="ln">    57&nbsp;&nbsp;</span>}
+<span id="L58" class="ln">    58&nbsp;&nbsp;</span>
+<span id="L59" class="ln">    59&nbsp;&nbsp;</span><span class="comment">// Obstacles contains the circular obstacles used by the obstacle map.</span>
+<span id="L60" class="ln">    60&nbsp;&nbsp;</span>var Obstacles = []Obstacle{
+<span id="L61" class="ln">    61&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 230, Y: 170}, Radius: 42},
+<span id="L62" class="ln">    62&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 430, Y: 190}, Radius: 32},
+<span id="L63" class="ln">    63&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 830, Y: 155}, Radius: 48},
+<span id="L64" class="ln">    64&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 930, Y: 390}, Radius: 42},
+<span id="L65" class="ln">    65&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 300, Y: 570}, Radius: 38},
+<span id="L66" class="ln">    66&nbsp;&nbsp;</span>	{Position: rl.Vector2{X: 710, Y: 590}, Radius: 34},
+<span id="L67" class="ln">    67&nbsp;&nbsp;</span>}
+<span id="L68" class="ln">    68&nbsp;&nbsp;</span>
+<span id="L69" class="ln">    69&nbsp;&nbsp;</span><span class="comment">// RectObstacles contains the rectangular obstacles used by the obstacle map.</span>
+<span id="L70" class="ln">    70&nbsp;&nbsp;</span>var RectObstacles = []RectObstacle{
+<span id="L71" class="ln">    71&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 550, Y: 100, Width: 150, Height: 35}},
+<span id="L72" class="ln">    72&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 100, Y: 360, Width: 180, Height: 35}},
+<span id="L73" class="ln">    73&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 650, Y: 420, Width: 140, Height: 40}},
+<span id="L74" class="ln">    74&nbsp;&nbsp;</span>}
+<span id="L75" class="ln">    75&nbsp;&nbsp;</span>
+<span id="L76" class="ln">    76&nbsp;&nbsp;</span><span class="comment">// MazeObstacles contains the rectangular walls that form the maze map.</span>
+<span id="L77" class="ln">    77&nbsp;&nbsp;</span>var MazeObstacles = []RectObstacle{
+<span id="L78" class="ln">    78&nbsp;&nbsp;</span>	<span class="comment">// Outer frame, with intentional entrances/exits.</span>
+<span id="L79" class="ln">    79&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 65, Width: 350, Height: 24}},   <span class="comment">// top left</span>
+<span id="L80" class="ln">    80&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 565, Y: 65, Width: 440, Height: 24}},  <span class="comment">// top right</span>
+<span id="L81" class="ln">    81&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 89, Width: 24, Height: 522}},   <span class="comment">// left side</span>
+<span id="L82" class="ln">    82&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 981, Y: 89, Width: 24, Height: 522}},  <span class="comment">// right side</span>
+<span id="L83" class="ln">    83&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 95, Y: 611, Width: 510, Height: 24}},  <span class="comment">// bottom left</span>
+<span id="L84" class="ln">    84&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 725, Y: 611, Width: 280, Height: 24}}, <span class="comment">// bottom right</span>
+<span id="L85" class="ln">    85&nbsp;&nbsp;</span>
+<span id="L86" class="ln">    86&nbsp;&nbsp;</span>	<span class="comment">// Two long, alternating barriers create a wide winding route.</span>
+<span id="L87" class="ln">    87&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 119, Y: 240, Width: 670, Height: 24}}, <span class="comment">// right opening: 192px</span>
+<span id="L88" class="ln">    88&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 310, Y: 434, Width: 671, Height: 24}}, <span class="comment">// left opening: 191px</span>
+<span id="L89" class="ln">    89&nbsp;&nbsp;</span>
+<span id="L90" class="ln">    90&nbsp;&nbsp;</span>	<span class="comment">// Short right-angle branches add interest without blocking passages.</span>
+<span id="L91" class="ln">    91&nbsp;&nbsp;</span>	<span class="comment">// All branches join flush with their parent wall.</span>
+<span id="L92" class="ln">    92&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 260, Y: 89, Width: 24, Height: 40}},
+<span id="L93" class="ln">    93&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 690, Y: 89, Width: 24, Height: 40}},
+<span id="L94" class="ln">    94&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 380, Y: 264, Width: 24, Height: 55}},
+<span id="L95" class="ln">    95&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 600, Y: 264, Width: 24, Height: 50}},
+<span id="L96" class="ln">    96&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 500, Y: 382, Width: 24, Height: 52}},
+<span id="L97" class="ln">    97&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 770, Y: 382, Width: 24, Height: 52}},
+<span id="L98" class="ln">    98&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 365, Y: 564, Width: 24, Height: 47}},
+<span id="L99" class="ln">    99&nbsp;&nbsp;</span>	{Bounds: rl.Rectangle{X: 850, Y: 564, Width: 24, Height: 47}},
+<span id="L100" class="ln">   100&nbsp;&nbsp;</span>}
+<span id="L101" class="ln">   101&nbsp;&nbsp;</span>
+<span id="L102" class="ln">   102&nbsp;&nbsp;</span>func activeRects() []RectObstacle {
+<span id="L103" class="ln">   103&nbsp;&nbsp;</span>	switch CurrentMap {
+<span id="L104" class="ln">   104&nbsp;&nbsp;</span>	case MapObstacles:
+<span id="L105" class="ln">   105&nbsp;&nbsp;</span>		return RectObstacles
+<span id="L106" class="ln">   106&nbsp;&nbsp;</span>	case MapMaze:
+<span id="L107" class="ln">   107&nbsp;&nbsp;</span>		return MazeObstacles
+<span id="L108" class="ln">   108&nbsp;&nbsp;</span>	default:
+<span id="L109" class="ln">   109&nbsp;&nbsp;</span>		return nil
+<span id="L110" class="ln">   110&nbsp;&nbsp;</span>	}
+<span id="L111" class="ln">   111&nbsp;&nbsp;</span>}
+<span id="L112" class="ln">   112&nbsp;&nbsp;</span>
+<span id="L113" class="ln">   113&nbsp;&nbsp;</span><span class="comment">// DrawObstacles draws the obstacles for the currently selected map.</span>
+<span id="L114" class="ln">   114&nbsp;&nbsp;</span>func DrawObstacles() {
+<span id="L115" class="ln">   115&nbsp;&nbsp;</span>	switch CurrentMap {
+<span id="L116" class="ln">   116&nbsp;&nbsp;</span>	case MapNone:
+<span id="L117" class="ln">   117&nbsp;&nbsp;</span>		return
+<span id="L118" class="ln">   118&nbsp;&nbsp;</span>	case MapObstacles:
+<span id="L119" class="ln">   119&nbsp;&nbsp;</span>		for _, o := range Obstacles {
+<span id="L120" class="ln">   120&nbsp;&nbsp;</span>			rl.DrawCircleV(o.Position, o.Radius, rl.Gray)
+<span id="L121" class="ln">   121&nbsp;&nbsp;</span>			rl.DrawCircleLines(int32(o.Position.X), int32(o.Position.Y), o.Radius, rl.DarkGray)
+<span id="L122" class="ln">   122&nbsp;&nbsp;</span>		}
+<span id="L123" class="ln">   123&nbsp;&nbsp;</span>		for _, o := range RectObstacles {
+<span id="L124" class="ln">   124&nbsp;&nbsp;</span>			rl.DrawRectangleRec(o.Bounds, rl.Gray)
+<span id="L125" class="ln">   125&nbsp;&nbsp;</span>			r := o.Bounds
+<span id="L126" class="ln">   126&nbsp;&nbsp;</span>			rl.DrawRectangleLines(int32(r.X), int32(r.Y), int32(r.Width), int32(r.Height), rl.Black)
+<span id="L127" class="ln">   127&nbsp;&nbsp;</span>		}
+<span id="L128" class="ln">   128&nbsp;&nbsp;</span>	case MapMaze:
+<span id="L129" class="ln">   129&nbsp;&nbsp;</span>		drawMaze()
+<span id="L130" class="ln">   130&nbsp;&nbsp;</span>	}
+<span id="L131" class="ln">   131&nbsp;&nbsp;</span>}
+<span id="L132" class="ln">   132&nbsp;&nbsp;</span>
+<span id="L133" class="ln">   133&nbsp;&nbsp;</span>func drawMaze() {
+<span id="L134" class="ln">   134&nbsp;&nbsp;</span>	<span class="comment">// Draw ALL shadows first, then ALL walls, so connected joints look solid.</span>
+<span id="L135" class="ln">   135&nbsp;&nbsp;</span>	shadow := rl.Color{R: 15, G: 23, B: 38, A: 165}
+<span id="L136" class="ln">   136&nbsp;&nbsp;</span>	wall := rl.Color{R: 65, G: 86, B: 115, A: 255}
+<span id="L137" class="ln">   137&nbsp;&nbsp;</span>	edge := rl.Color{R: 99, G: 125, B: 157, A: 255}
+<span id="L138" class="ln">   138&nbsp;&nbsp;</span>
+<span id="L139" class="ln">   139&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
+<span id="L140" class="ln">   140&nbsp;&nbsp;</span>		r := o.Bounds
+<span id="L141" class="ln">   141&nbsp;&nbsp;</span>		rl.DrawRectangleRec(rl.Rectangle{
+<span id="L142" class="ln">   142&nbsp;&nbsp;</span>			X: r.X + 4, Y: r.Y + 5, Width: r.Width, Height: r.Height,
+<span id="L143" class="ln">   143&nbsp;&nbsp;</span>		}, shadow)
+<span id="L144" class="ln">   144&nbsp;&nbsp;</span>	}
+<span id="L145" class="ln">   145&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
+<span id="L146" class="ln">   146&nbsp;&nbsp;</span>		rl.DrawRectangleRec(o.Bounds, wall)
+<span id="L147" class="ln">   147&nbsp;&nbsp;</span>	}
+<span id="L148" class="ln">   148&nbsp;&nbsp;</span>	<span class="comment">// A restrained 2px highlight gives the walls some depth.</span>
+<span id="L149" class="ln">   149&nbsp;&nbsp;</span>	for _, o := range MazeObstacles {
+<span id="L150" class="ln">   150&nbsp;&nbsp;</span>		r := o.Bounds
+<span id="L151" class="ln">   151&nbsp;&nbsp;</span>		rl.DrawRectangleRec(rl.Rectangle{
+<span id="L152" class="ln">   152&nbsp;&nbsp;</span>			X: r.X, Y: r.Y, Width: r.Width, Height: 2,
+<span id="L153" class="ln">   153&nbsp;&nbsp;</span>		}, edge)
+<span id="L154" class="ln">   154&nbsp;&nbsp;</span>	}
+<span id="L155" class="ln">   155&nbsp;&nbsp;</span>
+<span id="L156" class="ln">   156&nbsp;&nbsp;</span>	<span class="comment">// Subtle labels indicate the two deliberate gaps in the frame.</span>
+<span id="L157" class="ln">   157&nbsp;&nbsp;</span>	rl.DrawText("IN", 493, 45, 15, rl.LightGray)
+<span id="L158" class="ln">   158&nbsp;&nbsp;</span>	rl.DrawText("OUT", 647, 645, 15, rl.LightGray)
+<span id="L159" class="ln">   159&nbsp;&nbsp;</span>}
+<span id="L160" class="ln">   160&nbsp;&nbsp;</span>
+<span id="L161" class="ln">   161&nbsp;&nbsp;</span>func clamp(x, lo, hi float32) float32 {
+<span id="L162" class="ln">   162&nbsp;&nbsp;</span>	if x &lt; lo {
+<span id="L163" class="ln">   163&nbsp;&nbsp;</span>		return lo
+<span id="L164" class="ln">   164&nbsp;&nbsp;</span>	}
+<span id="L165" class="ln">   165&nbsp;&nbsp;</span>	if x &gt; hi {
+<span id="L166" class="ln">   166&nbsp;&nbsp;</span>		return hi
+<span id="L167" class="ln">   167&nbsp;&nbsp;</span>	}
+<span id="L168" class="ln">   168&nbsp;&nbsp;</span>	return x
+<span id="L169" class="ln">   169&nbsp;&nbsp;</span>}
+<span id="L170" class="ln">   170&nbsp;&nbsp;</span>
+<span id="L171" class="ln">   171&nbsp;&nbsp;</span>func dot(a, b rl.Vector2) float32            { return a.X*b.X + a.Y*b.Y }
+<span id="L172" class="ln">   172&nbsp;&nbsp;</span>func sub(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Subtract(a, b) }
+<span id="L173" class="ln">   173&nbsp;&nbsp;</span>func add(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Add(a, b) }
+<span id="L174" class="ln">   174&nbsp;&nbsp;</span>func mul(a rl.Vector2, k float32) rl.Vector2 { return rl.Vector2Scale(a, k) }
+<span id="L175" class="ln">   175&nbsp;&nbsp;</span>func length(a rl.Vector2) float32            { return a.Length() }
+<span id="L176" class="ln">   176&nbsp;&nbsp;</span>func unit(a rl.Vector2) rl.Vector2 {
+<span id="L177" class="ln">   177&nbsp;&nbsp;</span>	if length(a) &lt; 0.0001 {
+<span id="L178" class="ln">   178&nbsp;&nbsp;</span>		return rl.Vector2{X: 1}
+<span id="L179" class="ln">   179&nbsp;&nbsp;</span>	}
+<span id="L180" class="ln">   180&nbsp;&nbsp;</span>	return rl.Vector2Normalize(a)
+<span id="L181" class="ln">   181&nbsp;&nbsp;</span>}
+<span id="L182" class="ln">   182&nbsp;&nbsp;</span>func closestRect(p rl.Vector2, r rl.Rectangle) rl.Vector2 {
+<span id="L183" class="ln">   183&nbsp;&nbsp;</span>	return rl.Vector2{X: clamp(p.X, r.X, r.X+r.Width), Y: clamp(p.Y, r.Y, r.Y+r.Height)}
+<span id="L184" class="ln">   184&nbsp;&nbsp;</span>}
+<span id="L185" class="ln">   185&nbsp;&nbsp;</span>
+<span id="L186" class="ln">   186&nbsp;&nbsp;</span><span class="comment">// A negative signed distance means the boid is inside a solid shape.</span>
+<span id="L187" class="ln">   187&nbsp;&nbsp;</span>func circleSurface(p rl.Vector2, o Obstacle) (rl.Vector2, float32) {
+<span id="L188" class="ln">   188&nbsp;&nbsp;</span>	v := sub(p, o.Position)
+<span id="L189" class="ln">   189&nbsp;&nbsp;</span>	d := length(v)
+<span id="L190" class="ln">   190&nbsp;&nbsp;</span>	return unit(v), d - o.Radius
+<span id="L191" class="ln">   191&nbsp;&nbsp;</span>}
+<span id="L192" class="ln">   192&nbsp;&nbsp;</span>
+<span id="L193" class="ln">   193&nbsp;&nbsp;</span>func rectSurface(p rl.Vector2, r rl.Rectangle) (rl.Vector2, float32) {
+<span id="L194" class="ln">   194&nbsp;&nbsp;</span>	q := closestRect(p, r)
+<span id="L195" class="ln">   195&nbsp;&nbsp;</span>	v := sub(p, q)
+<span id="L196" class="ln">   196&nbsp;&nbsp;</span>	d := length(v)
+<span id="L197" class="ln">   197&nbsp;&nbsp;</span>	if d &gt; 0.0001 {
+<span id="L198" class="ln">   198&nbsp;&nbsp;</span>		return mul(v, 1/d), d
+<span id="L199" class="ln">   199&nbsp;&nbsp;</span>	}
+<span id="L200" class="ln">   200&nbsp;&nbsp;</span>
+<span id="L201" class="ln">   201&nbsp;&nbsp;</span>	left := p.X - r.X
+<span id="L202" class="ln">   202&nbsp;&nbsp;</span>	right := r.X + r.Width - p.X
+<span id="L203" class="ln">   203&nbsp;&nbsp;</span>	top := p.Y - r.Y
+<span id="L204" class="ln">   204&nbsp;&nbsp;</span>	bottom := r.Y + r.Height - p.Y
+<span id="L205" class="ln">   205&nbsp;&nbsp;</span>	m := left
+<span id="L206" class="ln">   206&nbsp;&nbsp;</span>	n := rl.Vector2{X: -1}
+<span id="L207" class="ln">   207&nbsp;&nbsp;</span>	if right &lt; m {
+<span id="L208" class="ln">   208&nbsp;&nbsp;</span>		m = right
+<span id="L209" class="ln">   209&nbsp;&nbsp;</span>		n = rl.Vector2{X: 1}
+<span id="L210" class="ln">   210&nbsp;&nbsp;</span>	}
+<span id="L211" class="ln">   211&nbsp;&nbsp;</span>	if top &lt; m {
+<span id="L212" class="ln">   212&nbsp;&nbsp;</span>		m = top
+<span id="L213" class="ln">   213&nbsp;&nbsp;</span>		n = rl.Vector2{Y: -1}
+<span id="L214" class="ln">   214&nbsp;&nbsp;</span>	}
+<span id="L215" class="ln">   215&nbsp;&nbsp;</span>	if bottom &lt; m {
+<span id="L216" class="ln">   216&nbsp;&nbsp;</span>		m = bottom
+<span id="L217" class="ln">   217&nbsp;&nbsp;</span>		n = rl.Vector2{Y: 1}
+<span id="L218" class="ln">   218&nbsp;&nbsp;</span>	}
+<span id="L219" class="ln">   219&nbsp;&nbsp;</span>	return n, -m
+<span id="L220" class="ln">   220&nbsp;&nbsp;</span>}
+<span id="L221" class="ln">   221&nbsp;&nbsp;</span>
+<span id="L222" class="ln">   222&nbsp;&nbsp;</span>func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
+<span id="L223" class="ln">   223&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
+<span id="L224" class="ln">   224&nbsp;&nbsp;</span>		return rl.Vector2Zero(), float32(math.MaxFloat32)
+<span id="L225" class="ln">   225&nbsp;&nbsp;</span>	}
+<span id="L226" class="ln">   226&nbsp;&nbsp;</span>
+<span id="L227" class="ln">   227&nbsp;&nbsp;</span>	best := float32(math.MaxFloat32)
+<span id="L228" class="ln">   228&nbsp;&nbsp;</span>	normal := rl.Vector2{X: 1}
+<span id="L229" class="ln">   229&nbsp;&nbsp;</span>	if CurrentMap == MapObstacles {
+<span id="L230" class="ln">   230&nbsp;&nbsp;</span>		for _, o := range Obstacles {
+<span id="L231" class="ln">   231&nbsp;&nbsp;</span>			n, d := circleSurface(p, o)
+<span id="L232" class="ln">   232&nbsp;&nbsp;</span>			if d &lt; best {
+<span id="L233" class="ln">   233&nbsp;&nbsp;</span>				best, normal = d, n
+<span id="L234" class="ln">   234&nbsp;&nbsp;</span>			}
+<span id="L235" class="ln">   235&nbsp;&nbsp;</span>		}
+<span id="L236" class="ln">   236&nbsp;&nbsp;</span>	}
+<span id="L237" class="ln">   237&nbsp;&nbsp;</span>	for _, o := range activeRects() {
+<span id="L238" class="ln">   238&nbsp;&nbsp;</span>		n, d := rectSurface(p, o.Bounds)
+<span id="L239" class="ln">   239&nbsp;&nbsp;</span>		if d &lt; best {
+<span id="L240" class="ln">   240&nbsp;&nbsp;</span>			best, normal = d, n
+<span id="L241" class="ln">   241&nbsp;&nbsp;</span>		}
+<span id="L242" class="ln">   242&nbsp;&nbsp;</span>	}
+<span id="L243" class="ln">   243&nbsp;&nbsp;</span>	return normal, best
+<span id="L244" class="ln">   244&nbsp;&nbsp;</span>}
+<span id="L245" class="ln">   245&nbsp;&nbsp;</span>
+<span id="L246" class="ln">   246&nbsp;&nbsp;</span><span class="comment">// Look ahead to steer around walls rather than through them.</span>
+<span id="L247" class="ln">   247&nbsp;&nbsp;</span>func obstacleAvoidance(b *Boid) rl.Vector2 {
+<span id="L248" class="ln">   248&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
+<span id="L249" class="ln">   249&nbsp;&nbsp;</span>		return rl.Vector2Zero()
+<span id="L250" class="ln">   250&nbsp;&nbsp;</span>	}
+<span id="L251" class="ln">   251&nbsp;&nbsp;</span>
+<span id="L252" class="ln">   252&nbsp;&nbsp;</span>	speed := length(b.Velocity)
+<span id="L253" class="ln">   253&nbsp;&nbsp;</span>	if speed &lt; 0.001 {
+<span id="L254" class="ln">   254&nbsp;&nbsp;</span>		return rl.Vector2Zero()
+<span id="L255" class="ln">   255&nbsp;&nbsp;</span>	}
+<span id="L256" class="ln">   256&nbsp;&nbsp;</span>	dir := unit(b.Velocity)
+<span id="L257" class="ln">   257&nbsp;&nbsp;</span>	look := clamp(speed*0.18, 35, 115)
+<span id="L258" class="ln">   258&nbsp;&nbsp;</span>	best := float32(math.MaxFloat32)
+<span id="L259" class="ln">   259&nbsp;&nbsp;</span>	normal := rl.Vector2Zero()
+<span id="L260" class="ln">   260&nbsp;&nbsp;</span>	at := float32(0)
+<span id="L261" class="ln">   261&nbsp;&nbsp;</span>	for i := 0; i &lt;= 12; i++ {
+<span id="L262" class="ln">   262&nbsp;&nbsp;</span>		t := float32(i) / 12
+<span id="L263" class="ln">   263&nbsp;&nbsp;</span>		point := add(b.Position, mul(dir, look*t))
+<span id="L264" class="ln">   264&nbsp;&nbsp;</span>		n, d := nearestSurface(point)
+<span id="L265" class="ln">   265&nbsp;&nbsp;</span>		if d &lt; best {
+<span id="L266" class="ln">   266&nbsp;&nbsp;</span>			best, normal, at = d, n, t
+<span id="L267" class="ln">   267&nbsp;&nbsp;</span>		}
+<span id="L268" class="ln">   268&nbsp;&nbsp;</span>	}
+<span id="L269" class="ln">   269&nbsp;&nbsp;</span>	if best &gt; 22 {
+<span id="L270" class="ln">   270&nbsp;&nbsp;</span>		return rl.Vector2Zero()
+<span id="L271" class="ln">   271&nbsp;&nbsp;</span>	}
+<span id="L272" class="ln">   272&nbsp;&nbsp;</span>
+<span id="L273" class="ln">   273&nbsp;&nbsp;</span>	<span class="comment">// Slide alongside a wall instead of always turning straight backwards.</span>
+<span id="L274" class="ln">   274&nbsp;&nbsp;</span>	tangent := rl.Vector2{X: -normal.Y, Y: normal.X}
+<span id="L275" class="ln">   275&nbsp;&nbsp;</span>	if dot(tangent, dir) &lt; 0 {
+<span id="L276" class="ln">   276&nbsp;&nbsp;</span>		tangent = mul(tangent, -1)
+<span id="L277" class="ln">   277&nbsp;&nbsp;</span>	}
+<span id="L278" class="ln">   278&nbsp;&nbsp;</span>	urgency := clamp((22-best)/42, 0, 1)
+<span id="L279" class="ln">   279&nbsp;&nbsp;</span>	desired := add(mul(tangent, 0.75), mul(normal, 0.25+0.6*urgency))
+<span id="L280" class="ln">   280&nbsp;&nbsp;</span>	if at == 0 &amp;&amp; best &lt; 8 {
+<span id="L281" class="ln">   281&nbsp;&nbsp;</span>		desired = add(desired, mul(normal, 1.2))
+<span id="L282" class="ln">   282&nbsp;&nbsp;</span>	}
+<span id="L283" class="ln">   283&nbsp;&nbsp;</span>	return mul(sub(mul(unit(desired), MaxSpeed), b.Velocity), urgency)
+<span id="L284" class="ln">   284&nbsp;&nbsp;</span>}
+<span id="L285" class="ln">   285&nbsp;&nbsp;</span>
+<span id="L286" class="ln">   286&nbsp;&nbsp;</span><span class="comment">// Correct any overlap with a wall, using swept steps so boids cannot</span>
+<span id="L287" class="ln">   287&nbsp;&nbsp;</span><span class="comment">// jump through thin walls at high speeds.</span>
+<span id="L288" class="ln">   288&nbsp;&nbsp;</span>func ResolveObstacleCollision(b *Boid, previous rl.Vector2) {
+<span id="L289" class="ln">   289&nbsp;&nbsp;</span>	if CurrentMap == MapNone {
+<span id="L290" class="ln">   290&nbsp;&nbsp;</span>		return
+<span id="L291" class="ln">   291&nbsp;&nbsp;</span>	}
+<span id="L292" class="ln">   292&nbsp;&nbsp;</span>	const margin float32 = 7
+<span id="L293" class="ln">   293&nbsp;&nbsp;</span>	delta := sub(b.Position, previous)
+<span id="L294" class="ln">   294&nbsp;&nbsp;</span>	distance := length(delta)
+<span id="L295" class="ln">   295&nbsp;&nbsp;</span>	steps := int(math.Ceil(float64(distance / 4)))
+<span id="L296" class="ln">   296&nbsp;&nbsp;</span>	if steps &lt; 1 {
+<span id="L297" class="ln">   297&nbsp;&nbsp;</span>		steps = 1
+<span id="L298" class="ln">   298&nbsp;&nbsp;</span>	}
+<span id="L299" class="ln">   299&nbsp;&nbsp;</span>	if steps &gt; 256 {
+<span id="L300" class="ln">   300&nbsp;&nbsp;</span>		steps = 256
+<span id="L301" class="ln">   301&nbsp;&nbsp;</span>	}
+<span id="L302" class="ln">   302&nbsp;&nbsp;</span>	pos := previous
+<span id="L303" class="ln">   303&nbsp;&nbsp;</span>
+<span id="L304" class="ln">   304&nbsp;&nbsp;</span>	<span class="comment">// A map switch can create a wall at a boid's old position.</span>
+<span id="L305" class="ln">   305&nbsp;&nbsp;</span>	for j := 0; j &lt; 8; j++ {
+<span id="L306" class="ln">   306&nbsp;&nbsp;</span>		n, d := nearestSurface(pos)
+<span id="L307" class="ln">   307&nbsp;&nbsp;</span>		if d &gt;= margin {
+<span id="L308" class="ln">   308&nbsp;&nbsp;</span>			break
+<span id="L309" class="ln">   309&nbsp;&nbsp;</span>		}
+<span id="L310" class="ln">   310&nbsp;&nbsp;</span>		pos = add(pos, mul(n, margin-d+0.1))
+<span id="L311" class="ln">   311&nbsp;&nbsp;</span>		vn := dot(b.Velocity, n)
+<span id="L312" class="ln">   312&nbsp;&nbsp;</span>		if vn &lt; 0 {
+<span id="L313" class="ln">   313&nbsp;&nbsp;</span>			b.Velocity = sub(b.Velocity, mul(n, vn))
+<span id="L314" class="ln">   314&nbsp;&nbsp;</span>		}
+<span id="L315" class="ln">   315&nbsp;&nbsp;</span>	}
+<span id="L316" class="ln">   316&nbsp;&nbsp;</span>
+<span id="L317" class="ln">   317&nbsp;&nbsp;</span>	step := mul(delta, 1/float32(steps))
+<span id="L318" class="ln">   318&nbsp;&nbsp;</span>	for i := 0; i &lt; steps; i++ {
+<span id="L319" class="ln">   319&nbsp;&nbsp;</span>		candidate := add(pos, step)
+<span id="L320" class="ln">   320&nbsp;&nbsp;</span>		for j := 0; j &lt; 4; j++ {
+<span id="L321" class="ln">   321&nbsp;&nbsp;</span>			n, d := nearestSurface(candidate)
+<span id="L322" class="ln">   322&nbsp;&nbsp;</span>			if d &gt;= margin {
+<span id="L323" class="ln">   323&nbsp;&nbsp;</span>				break
+<span id="L324" class="ln">   324&nbsp;&nbsp;</span>			}
+<span id="L325" class="ln">   325&nbsp;&nbsp;</span>			candidate = add(candidate, mul(n, margin-d+0.1))
+<span id="L326" class="ln">   326&nbsp;&nbsp;</span>			vn := dot(b.Velocity, n)
+<span id="L327" class="ln">   327&nbsp;&nbsp;</span>			if vn &lt; 0 {
+<span id="L328" class="ln">   328&nbsp;&nbsp;</span>				b.Velocity = sub(b.Velocity, mul(n, vn))
+<span id="L329" class="ln">   329&nbsp;&nbsp;</span>			}
+<span id="L330" class="ln">   330&nbsp;&nbsp;</span>			into := dot(step, n)
+<span id="L331" class="ln">   331&nbsp;&nbsp;</span>			if into &lt; 0 {
+<span id="L332" class="ln">   332&nbsp;&nbsp;</span>				step = sub(step, mul(n, into))
+<span id="L333" class="ln">   333&nbsp;&nbsp;</span>			}
+<span id="L334" class="ln">   334&nbsp;&nbsp;</span>		}
+<span id="L335" class="ln">   335&nbsp;&nbsp;</span>		pos = candidate
+<span id="L336" class="ln">   336&nbsp;&nbsp;</span>	}
+<span id="L337" class="ln">   337&nbsp;&nbsp;</span>	b.Position = pos
+<span id="L338" class="ln">   338&nbsp;&nbsp;</span>}
+<span id="L339" class="ln">   339&nbsp;&nbsp;</span>
+</pre><p><a href="http://localhost:6060/src/boids/simulation/obstacles.go?m=text">View as plain text</a></p>
 
 <div id="footer">
 Build version go1.27.4.<br>
 Except as <a href="https://developers.google.com/site-policies#restrictions">noted</a>,
 the content of this page is licensed under the
 Creative Commons Attribution 3.0 License,
-and code is licensed under a <a href="/LICENSE">BSD license</a>.<br>
+and code is licensed under a <a href="http://localhost:6060/LICENSE">BSD license</a>.<br>
 <a href="https://golang.org/doc/tos.html">Terms of Service</a> |
 <a href="https://www.google.com/intl/en/policies/privacy/">Privacy Policy</a>
 </div>
 
 </div><!-- .container -->
 </div><!-- #page -->
-</body>
-</html>
+
+
+</body></html>
