@@ -12,9 +12,9 @@ The current 2D simulation is in the `boids` folder, split into two packages:
 
 ## Installation Guide
 1. Clone the repository:  
-   ``` git clone https://github.com/Team-A-D-A-M/Con_Dev_Contagion_Project.git```
+   ```git clone https://github.com/Team-A-D-A-M/boids_flocking_sim.git```
 2. Navigate to folder:   
-   ```cd Con_Dev_Contagion_Project```
+   ```cd boids_flocking_sim```
 ## How to Run
 **Required: Go 1.27.1 or newer**
 
