@@ -99,6 +99,7 @@ var MazeObstacles = []RectObstacle{
 	{Bounds: rl.Rectangle{X: 850, Y: 564, Width: 24, Height: 47}},
 }
 
+// activeRects returns the rectangular obstacles to check on the current map.
 func activeRects() []RectObstacle {
 	switch CurrentMap {
 	case MapObstacles:
@@ -130,6 +131,7 @@ func DrawObstacles() {
 	}
 }
 
+// drawMaze draws the maze walls, shadows, highlights, and IN and OUT labels.
 func drawMaze() {
 	// Draw ALL shadows first, then ALL walls, so connected joints look solid.
 	shadow := rl.Color{R: 15, G: 23, B: 38, A: 165}
@@ -158,6 +160,8 @@ func drawMaze() {
 	rl.DrawText("OUT", 647, 645, 15, rl.LightGray)
 }
 
+// clamp keeps x between lo (the minimum) and hi (the maximum).
+// Obstacle avoidance uses it to limit how far ahead a boid looks.
 func clamp(x, lo, hi float32) float32 {
 	if x < lo {
 		return lo
@@ -168,28 +172,49 @@ func clamp(x, lo, hi float32) float32 {
 	return x
 }
 
-func dot(a, b rl.Vector2) float32            { return a.X*b.X + a.Y*b.Y }
-func sub(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Subtract(a, b) }
-func add(a, b rl.Vector2) rl.Vector2         { return rl.Vector2Add(a, b) }
+// dot returns the dot product of two vectors.
+// During a collision check, a negative result means movement points into the wall
+// when compared with the direction pointing out of the wall.
+func dot(a, b rl.Vector2) float32 { return a.X*b.X + a.Y*b.Y }
+
+// sub subtracts b from a. In collision checks, subtracting
+// b (starting position) from a (planned position) gives the planned movement.
+func sub(a, b rl.Vector2) rl.Vector2 { return rl.Vector2Subtract(a, b) }
+
+// add adds two vectors. Collision checks use it to add a step to the boid's position.
+func add(a, b rl.Vector2) rl.Vector2 { return rl.Vector2Add(a, b) }
+
+// mul multiplies a vector by k. Collision checks use it to split movement into smaller steps.
 func mul(a rl.Vector2, k float32) rl.Vector2 { return rl.Vector2Scale(a, k) }
-func length(a rl.Vector2) float32            { return a.Length() }
+
+// length returns how long a vector is. For velocity, this gives the boid's speed.
+func length(a rl.Vector2) float32 { return a.Length() }
+
+// unit returns a vector of length 1 pointing in the same direction as a.
+// If a is nearly zero, it returns a vector pointing right.
 func unit(a rl.Vector2) rl.Vector2 {
 	if length(a) < 0.0001 {
 		return rl.Vector2{X: 1}
 	}
 	return rl.Vector2Normalize(a)
 }
+
+// closestRect finds the closest point on or inside the rectangle to p.
+// If p is already inside, it returns p.
 func closestRect(p rl.Vector2, r rl.Rectangle) rl.Vector2 {
 	return rl.Vector2{X: clamp(p.X, r.X, r.X+r.Width), Y: clamp(p.Y, r.Y, r.Y+r.Height)}
 }
 
-// A negative signed distance means the boid is inside a solid shape.
+// circleSurface returns the direction pointing out of the circle and the distance to its edge.
+// The distance is negative if p is inside the circle.
 func circleSurface(p rl.Vector2, o Obstacle) (rl.Vector2, float32) {
 	v := sub(p, o.Position)
 	d := length(v)
 	return unit(v), d - o.Radius
 }
 
+// rectSurface returns the direction pointing out of the rectangle and the distance to its edge.
+// The distance is negative if p is inside the rectangle.
 func rectSurface(p rl.Vector2, r rl.Rectangle) (rl.Vector2, float32) {
 	q := closestRect(p, r)
 	v := sub(p, q)
@@ -219,6 +244,9 @@ func rectSurface(p rl.Vector2, r rl.Rectangle) (rl.Vector2, float32) {
 	return n, -m
 }
 
+// nearestSurface checks the obstacles on the current map and returns the
+// smallest signed distance and its outward direction. Negative distances
+// mean p is inside an obstacle and take priority over positive distances.
 func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
 	if CurrentMap == MapNone {
 		return rl.Vector2Zero(), float32(math.MaxFloat32)
@@ -243,7 +271,7 @@ func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
 	return normal, best
 }
 
-// Look ahead to steer around walls rather than through them.
+// obstacleAvoidance checks ahead of the boid and returns steering to guide it around obstacles.
 func obstacleAvoidance(b *Boid) rl.Vector2 {
 	if CurrentMap == MapNone {
 		return rl.Vector2Zero()
@@ -283,8 +311,9 @@ func obstacleAvoidance(b *Boid) rl.Vector2 {
 	return mul(sub(mul(unit(desired), MaxSpeed), b.Velocity), urgency)
 }
 
-// Correct any overlap with a wall, using swept steps so boids cannot
-// jump through thin walls at high speeds.
+// ResolveObstacleCollision checks the boid's movement in small steps.
+// If the boid gets too close to a wall, it pushes the boid away and removes
+// the part of its movement that points into the wall.
 func ResolveObstacleCollision(b *Boid, previous rl.Vector2) {
 	if CurrentMap == MapNone {
 		return
