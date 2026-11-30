@@ -232,14 +232,14 @@ func nearestSurface(pos rl.Vector2) (rl.Vector2, float32) {
 	normal := rl.Vector2{X: 1}
 	if CurrentMap == MapObstacles {
 		for _, obstacle := range Obstacles {
-			n, d := circleSurface(pos, obstacle)
-			if d < best {
-				best, normal = d, n
+			dir, dist := circleSurface(pos, obstacle)
+			if dist < best {
+				best, normal = dist, dir
 			}
 		}
 	}
-	for _, o := range activeRects() {
-		dir, dist := rectSurface(pos, o.Bounds)
+	for _, obstacle := range activeRects() {
+		dir, dist := rectSurface(pos, obstacle.Bounds)
 		if dist < best {
 			best, normal = dist, dir
 		}
@@ -309,14 +309,14 @@ func ResolveObstacleCollision(b *Boid, previous rl.Vector2) {
 
 	// A map switch can create a wall at a boid's old position.
 	for j := 0; j < 8; j++ {
-		n, d := nearestSurface(pos)
-		if d >= margin {
+		normal, dist := nearestSurface(pos)
+		if dist >= margin {
 			break
 		}
-		pos = rl.Vector2Add(pos, rl.Vector2Scale(n, margin-d+0.1))
-		vn := rl.Vector2DotProduct(b.Velocity, n)
-		if vn < 0 {
-			b.Velocity = rl.Vector2Subtract(b.Velocity, rl.Vector2Scale(n, vn))
+		pos = rl.Vector2Add(pos, rl.Vector2Scale(normal, margin-dist+0.1))
+		dot := rl.Vector2DotProduct(b.Velocity, normal)
+		if dot < 0 {
+			b.Velocity = rl.Vector2Subtract(b.Velocity, rl.Vector2Scale(normal, dot))
 		}
 	}
 
@@ -324,18 +324,18 @@ func ResolveObstacleCollision(b *Boid, previous rl.Vector2) {
 	for i := 0; i < steps; i++ {
 		candidate := rl.Vector2Add(pos, step)
 		for j := 0; j < 4; j++ {
-			n, d := nearestSurface(candidate)
+			normal, d := nearestSurface(candidate)
 			if d >= margin {
 				break
 			}
-			candidate = rl.Vector2Add(candidate, rl.Vector2Scale(n, margin-d+0.1))
-			vn := rl.Vector2DotProduct(b.Velocity, n)
-			if vn < 0 {
-				b.Velocity = rl.Vector2Subtract(b.Velocity, rl.Vector2Scale(n, vn))
+			candidate = rl.Vector2Add(candidate, rl.Vector2Scale(normal, margin-d+0.1))
+			dot := rl.Vector2DotProduct(b.Velocity, normal)
+			if dot < 0 {
+				b.Velocity = rl.Vector2Subtract(b.Velocity, rl.Vector2Scale(normal, dot))
 			}
-			into := rl.Vector2DotProduct(step, n)
+			into := rl.Vector2DotProduct(step, normal)
 			if into < 0 {
-				step = rl.Vector2Subtract(step, rl.Vector2Scale(n, into))
+				step = rl.Vector2Subtract(step, rl.Vector2Scale(normal, into))
 			}
 		}
 		pos = candidate
