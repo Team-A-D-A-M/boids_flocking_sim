@@ -108,7 +108,7 @@ func DrawGUI(setBoidsAmount func(int32)) {
 		"",
 		&temp,
 		0,
-		1000,
+		2000,
 	)
 
 	if int32(temp) != simulation.BoidsAmount {

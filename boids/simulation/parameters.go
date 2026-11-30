@@ -23,7 +23,7 @@ var AlignmentValue float32 = 150
 
 // simulation parameters
 // BoidsAmount the number of boids per simulation
-var BoidsAmount int32 = 400
+var BoidsAmount int32 = 1000
 
 // DoGridOptimize toggles grid optimisation to speed up neighbour look-up times
 var DoGridOptimize bool = true

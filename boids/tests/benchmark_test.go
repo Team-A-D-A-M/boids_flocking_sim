@@ -9,7 +9,7 @@ import (
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
 
-var boidCounts = []int{25, 50, 100, 500, 1000}
+var boidCounts = []int{25, 50, 100, 500, 1000, 2000}
 
 // BenchmarkSerial measures serial updates for different numbers of boids.
 // Each update starts from the same saved state.
