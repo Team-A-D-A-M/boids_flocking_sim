@@ -46,7 +46,7 @@ func ToggleMap() {
 func GetMapName() string {
 	switch CurrentMap {
 	case MapNone:
-		return "NO MAP - FREE FLOCKING"
+		return "MAP 0 - NONE"
 	case MapObstacles:
 		return "MAP 1 - OBSTACLES"
 	case MapMaze:
@@ -117,14 +117,14 @@ func DrawObstacles() {
 	case MapNone:
 		return
 	case MapObstacles:
-		for _, o := range Obstacles {
-			rl.DrawCircleV(o.Position, o.Radius, rl.Gray)
-			rl.DrawCircleLines(int32(o.Position.X), int32(o.Position.Y), o.Radius, rl.DarkGray)
+		for _, obstacle := range Obstacles {
+			rl.DrawCircleV(obstacle.Position, obstacle.Radius, rl.Gray)
+			rl.DrawCircleLines(int32(obstacle.Position.X), int32(obstacle.Position.Y), obstacle.Radius, rl.DarkGray)
 		}
-		for _, o := range RectObstacles {
-			rl.DrawRectangleRec(o.Bounds, rl.Gray)
-			r := o.Bounds
-			rl.DrawRectangleLines(int32(r.X), int32(r.Y), int32(r.Width), int32(r.Height), rl.Black)
+		for _, obstacle := range RectObstacles {
+			rl.DrawRectangleRec(obstacle.Bounds, rl.Gray)
+			rect := obstacle.Bounds
+			rl.DrawRectangleLines(int32(rect.X), int32(rect.Y), int32(rect.Width), int32(rect.Height), rl.Black)
 		}
 	case MapMaze:
 		drawMaze()
@@ -138,20 +138,20 @@ func drawMaze() {
 	wall := rl.Color{R: 65, G: 86, B: 115, A: 255}
 	edge := rl.Color{R: 99, G: 125, B: 157, A: 255}
 
-	for _, o := range MazeObstacles {
-		r := o.Bounds
+	for _, obstacle := range MazeObstacles {
+		rect := obstacle.Bounds
 		rl.DrawRectangleRec(rl.Rectangle{
-			X: r.X + 4, Y: r.Y + 5, Width: r.Width, Height: r.Height,
+			X: rect.X + 4, Y: rect.Y + 5, Width: rect.Width, Height: rect.Height,
 		}, shadow)
 	}
-	for _, o := range MazeObstacles {
-		rl.DrawRectangleRec(o.Bounds, wall)
+	for _, obstacle := range MazeObstacles {
+		rl.DrawRectangleRec(obstacle.Bounds, wall)
 	}
 	// A restrained 2px highlight gives the walls some depth.
-	for _, o := range MazeObstacles {
-		r := o.Bounds
+	for _, obstacle := range MazeObstacles {
+		rect := obstacle.Bounds
 		rl.DrawRectangleRec(rl.Rectangle{
-			X: r.X, Y: r.Y, Width: r.Width, Height: 2,
+			X: rect.X, Y: rect.Y, Width: rect.Width, Height: 2,
 		}, edge)
 	}
 
@@ -162,62 +162,68 @@ func drawMaze() {
 
 // unit returns a vector of length 1 pointing in the same direction as a.
 // If a is nearly zero, it returns a vector pointing right.
-func unit(a rl.Vector2) rl.Vector2 {
-	if a.Length() < 0.0001 {
+func unit(vec rl.Vector2) rl.Vector2 {
+	if vec.Length() < 0.0001 {
 		return rl.Vector2{X: 1}
 	}
-	return rl.Vector2Normalize(a)
+	return rl.Vector2Normalize(vec)
 }
 
-// closestRect finds the closest point on or inside the rectangle to p.
-// If p is already inside, it returns p.
-func closestRect(p rl.Vector2, r rl.Rectangle) rl.Vector2 {
-	return rl.Vector2{X: rl.Clamp(p.X, r.X, r.X+r.Width), Y: rl.Clamp(p.Y, r.Y, r.Y+r.Height)}
+// closestRect finds the closest point on or inside the rectangle to pos.
+// If pos is already inside, it returns pos.
+func closestRect(pos rl.Vector2, rect rl.Rectangle) rl.Vector2 {
+	min := rl.Vector2{X: rect.X, Y: rect.Y}
+	max := rl.Vector2{X: rect.X + rect.Width, Y: rect.Y + rect.Height}
+	return rl.Vector2Clamp(pos, min, max)
 }
 
 // circleSurface returns the direction pointing out of the circle and the distance to its edge.
-// The distance is negative if p is inside the circle.
-func circleSurface(p rl.Vector2, o Obstacle) (rl.Vector2, float32) {
-	v := rl.Vector2Subtract(p, o.Position)
-	d := v.Length()
-	return unit(v), d - o.Radius
+// The distance is negative if pos is inside the circle.
+func circleSurface(pos rl.Vector2, obstacle Obstacle) (rl.Vector2, float32) {
+	offset := rl.Vector2Subtract(pos, obstacle.Position)
+	distance := offset.Length()
+	return unit(offset), distance - obstacle.Radius
 }
 
 // rectSurface returns the direction pointing out of the rectangle and the distance to its edge.
-// The distance is negative if p is inside the rectangle.
-func rectSurface(p rl.Vector2, r rl.Rectangle) (rl.Vector2, float32) {
-	q := closestRect(p, r)
-	v := rl.Vector2Subtract(p, q)
-	d := v.Length()
-	if d > 0.0001 {
-		return rl.Vector2Scale(v, 1/d), d
+// The distance is negative if pos is inside the rectangle.
+func rectSurface(pos rl.Vector2, rect rl.Rectangle) (rl.Vector2, float32) {
+	nearestPt := closestRect(pos, rect)
+	offset := rl.Vector2Subtract(pos, nearestPt)
+	dist := offset.Length()
+
+	// if outside rect
+	if dist > 0.0001 {
+		return rl.Vector2Scale(offset, 1/dist), dist
 	}
 
-	left := p.X - r.X
-	right := r.X + r.Width - p.X
-	top := p.Y - r.Y
-	bottom := r.Y + r.Height - p.Y
-	m := left
-	n := rl.Vector2{X: -1}
-	if right < m {
-		m = right
-		n = rl.Vector2{X: 1}
+	// distances to escape rect
+	left := pos.X - rect.X
+	right := rect.X + rect.Width - pos.X
+	top := pos.Y - rect.Y
+	bottom := rect.Y + rect.Height - pos.Y
+
+	bestDist := left
+	dir := rl.Vector2{X: -1}
+	if right < bestDist {
+		bestDist = right
+		dir = rl.Vector2{X: 1}
 	}
-	if top < m {
-		m = top
-		n = rl.Vector2{Y: -1}
+	if top < bestDist {
+		bestDist = top
+		dir = rl.Vector2{Y: -1}
 	}
-	if bottom < m {
-		m = bottom
-		n = rl.Vector2{Y: 1}
+	if bottom < bestDist {
+		bestDist = bottom
+		dir = rl.Vector2{Y: 1}
 	}
-	return n, -m
+	return dir, -bestDist
 }
 
 // nearestSurface checks the obstacles on the current map and returns the
 // smallest signed distance and its outward direction. Negative distances
-// mean p is inside an obstacle and take priority over positive distances.
-func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
+// mean pos is inside an obstacle and take priority over positive distances.
+func nearestSurface(pos rl.Vector2) (rl.Vector2, float32) {
 	if CurrentMap == MapNone {
 		return rl.Vector2Zero(), float32(math.MaxFloat32)
 	}
@@ -225,17 +231,17 @@ func nearestSurface(p rl.Vector2) (rl.Vector2, float32) {
 	best := float32(math.MaxFloat32)
 	normal := rl.Vector2{X: 1}
 	if CurrentMap == MapObstacles {
-		for _, o := range Obstacles {
-			n, d := circleSurface(p, o)
+		for _, obstacle := range Obstacles {
+			n, d := circleSurface(pos, obstacle)
 			if d < best {
 				best, normal = d, n
 			}
 		}
 	}
 	for _, o := range activeRects() {
-		n, d := rectSurface(p, o.Bounds)
-		if d < best {
-			best, normal = d, n
+		dir, dist := rectSurface(pos, o.Bounds)
+		if dist < best {
+			best, normal = dist, dir
 		}
 	}
 	return normal, best

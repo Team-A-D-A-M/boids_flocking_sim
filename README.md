@@ -37,7 +37,7 @@ go run .
 
 From the `boids` folder, run:
 ```bash
-go test ./tests/boids_test.go -v
+go test ./tests -v
 ```
 
 ## Team Contributions
